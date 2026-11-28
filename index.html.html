@@ -1,0 +1,2261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>V-EduTech: Eksplorer Virus Interaktif (Biologi SMA Fase E)</title>
+  <!-- Google Fonts: Fredoka for playful 3D cartoon headings & Nunito for super clear body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            sans: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FFFDF9',
+            mint: { light: '#DCFCE7', DEFAULT: '#34D399', dark: '#059669' },
+            sky: { light: '#E0F2FE', DEFAULT: '#38BDF8', dark: '#0284C7' },
+            lavender: { light: '#EDE9FE', DEFAULT: '#A78BFA', dark: '#7C3AED' },
+            peach: { light: '#FFEDD5', DEFAULT: '#FB923C', dark: '#EA580C' },
+            lemon: { light: '#FEF3C7', DEFAULT: '#FBBF24', dark: '#D97706' },
+            rose: { light: '#FFE4E6', DEFAULT: '#FB7185', dark: '#E11D48' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FFFDF9;
+      background-image:
+        radial-gradient(circle at 10% 15%, rgba(167, 139, 250, 0.12) 0%, transparent 35%),
+        radial-gradient(circle at 90% 20%, rgba(52, 211, 153, 0.14) 0%, transparent 35%),
+        radial-gradient(circle at 80% 85%, rgba(251, 146, 60, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 15% 85%, rgba(56, 189, 248, 0.14) 0%, transparent 40%);
+      color: #1E293B;
+      font-size: 17px;
+      overflow-x: hidden;
+    }
+
+    /* Claymorphism / 3D Cartoon Card Styling */
+    .clay-card {
+      border-radius: 28px;
+      box-shadow:
+        0 12px 24px -6px rgba(30, 41, 59, 0.08),
+        inset 0 4px 8px rgba(255, 255, 255, 0.9),
+        inset 0 -4px 8px rgba(30, 41, 59, 0.04);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+
+    .clay-card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        0 18px 30px -8px rgba(30, 41, 59, 0.12),
+        inset 0 4px 10px rgba(255, 255, 255, 0.95);
+    }
+
+    /* Chunky 3D Cartoon Buttons */
+    .btn-3d {
+      border-radius: 9999px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.12), inset 0 3px 4px rgba(255, 255, 255, 0.5);
+    }
+    .btn-3d:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12), inset 0 2px 3px rgba(255, 255, 255, 0.4);
+    }
+
+    /* Floating Bobbing Animation */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+    @keyframes floatDelayed {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(-2deg); }
+    }
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+    .animate-float-delayed {
+      animation: floatDelayed 4.5s ease-in-out 1.2s infinite;
+    }
+
+    /* Hotspot Pulse */
+    @keyframes pulseRing {
+      0% { transform: scale(0.9); opacity: 0.9; }
+      70% { transform: scale(1.6); opacity: 0; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+    .hotspot-ring {
+      animation: pulseRing 2s infinite;
+    }
+
+    /* Custom Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      height: 12px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #7C3AED;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 4px 8px rgba(124, 58, 237, 0.4);
+      cursor: pointer;
+    }
+
+    /* Print Styling for Student Portfolio PDF */
+    @media print {
+      body { background: white !important; }
+      .no-print { display: none !important; }
+      .print-only-area { box-shadow: none !important; border: 2px solid #CBD5E1 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-lavender-light selection:text-lavender-dark">
+
+  <!-- TOP STICKY NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b-4 border-lavender-light px-3 sm:px-6 py-3 no-print">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchPhase(1)">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center text-2xl shadow-md border-b-4 border-teal-600 text-white">
+          🦠
+        </div>
+        <div>
+          <h1 class="font-display text-xl sm:text-2xl font-bold text-slate-800 leading-tight">
+            V-EduTech <span class="text-violet-600">3D</span>
+          </h1>
+          <p class="text-xs sm:text-sm font-bold text-slate-500">Biologi Kelas X • Fase E</p>
+        </div>
+      </div>
+
+      <!-- 5 Phase Navigation Pills -->
+      <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto py-1 max-w-full" aria-label="Navigasi Fase Pembelajaran">
+        <button onclick="switchPhase(1)" id="nav-btn-1" class="nav-pill px-3.5 py-2 rounded-full font-display text-sm sm:text-base font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 bg-violet-600 text-white shadow-sm">
+          <span>🏠</span> <span>1. Beranda</span>
+        </button>
+        <button onclick="switchPhase(2)" id="nav-btn-2" class="nav-pill px-3.5 py-2 rounded-full font-display text-sm sm:text-base font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 bg-sky-light text-sky-dark hover:bg-sky-200">
+          <span>🔬</span> <span>2. Lab 3D</span>
+        </button>
+        <button onclick="switchPhase(3)" id="nav-btn-3" class="nav-pill px-3.5 py-2 rounded-full font-display text-sm sm:text-base font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 bg-mint-light text-mint-dark hover:bg-emerald-200">
+          <span>🎬</span> <span>3. Bioskop Sel</span>
+        </button>
+        <button onclick="switchPhase(4)" id="nav-btn-4" class="nav-pill px-3.5 py-2 rounded-full font-display text-sm sm:text-base font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 bg-peach-light text-peach-dark hover:bg-orange-200">
+          <span>🏆</span> <span>4. Kuis & Refleksi</span>
+        </button>
+        <button onclick="switchPhase(5)" id="nav-btn-5" class="nav-pill px-3.5 py-2 rounded-full font-display text-sm sm:text-base font-semibold whitespace-nowrap transition-all flex items-center gap-1.5 bg-lemon-light text-lemon-dark hover:bg-amber-200">
+          <span>📚</span> <span>5. Rangkuman</span>
+        </button>
+      </nav>
+
+      <!-- Student Name Pill -->
+      <div class="hidden lg:flex items-center gap-2 bg-lavender-light/70 px-3.5 py-1.5 rounded-full border-2 border-lavender/40">
+        <span class="text-lg">🧑‍🔬</span>
+        <input type="text" id="studentNameInput" placeholder="Ketik Namamu..." oninput="updateStudentName(this.value)"
+          class="bg-transparent font-bold text-sm text-slate-700 placeholder-slate-400 focus:outline-none w-36" />
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT WORKSPACE -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ========================================================= -->
+    <!-- PHASE 1: BERANDA (ORIENTASI & APERSEPSI)                  -->
+    <!-- ========================================================= -->
+    <section id="phase-1" class="phase-section space-y-8">
+      <!-- Hero Banner -->
+      <div class="clay-card bg-gradient-to-br from-violet-100 via-sky-50 to-emerald-100 border-4 border-white p-6 sm:p-10 relative overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Left Text -->
+          <div class="lg:col-span-7 space-y-5 z-10">
+            <div class="inline-flex items-center gap-2 bg-white/90 px-4 py-1.5 rounded-full shadow-sm border-2 border-violet-200">
+              <span class="text-lg">✨</span>
+              <span class="font-display font-bold text-sm sm:text-base text-violet-700">Kurikulum Merdeka • Biologi SMA Fase E</span>
+            </div>
+
+            <h2 class="font-display text-3xl sm:text-5xl font-bold text-slate-800 leading-tight">
+              Jelajahi Dunia Mikroskopis <span class="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-emerald-500">Virus dalam 3D!</span>
+            </h2>
+
+            <p class="text-lg sm:text-xl text-slate-700 font-semibold leading-relaxed">
+              Halo Peneliti Muda! Yuk ungkap rahasia struktur tubuh virus yang super kecil dan lihat langsung bagaimana cara virus membajak sel inang secara interaktif!
+            </p>
+
+            <!-- Mobile Student Name Input -->
+            <div class="flex lg:hidden items-center gap-2 bg-white px-4 py-2.5 rounded-2xl border-2 border-violet-200 max-w-sm">
+              <span class="text-xl">🧑‍🔬</span>
+              <input type="text" placeholder="Ketik Nama Lengkapmu di sini..." oninput="updateStudentName(this.value)"
+                class="bg-transparent font-bold text-base text-slate-700 focus:outline-none w-full" />
+            </div>
+
+            <div class="pt-2 flex flex-wrap items-center gap-4">
+              <button onclick="switchPhase(2)" class="btn-3d bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white text-lg sm:text-xl px-8 py-4 border-b-4 border-indigo-800 flex items-center gap-3">
+                <span>🚀</span>
+                <span>Mulai Eksplorasi Lab 3D</span>
+              </button>
+              <div class="bg-white/80 px-4 py-2.5 rounded-2xl border-2 border-emerald-200 text-sm font-bold text-emerald-800 flex items-center gap-2">
+                <span>⏱️</span> Estimasi Belajar: 30 Menit
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 3D Cartoon Mascots Illustration (SVG Clay Style) -->
+          <div class="lg:col-span-5 flex justify-center items-center relative">
+            <div class="relative w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center">
+              <!-- Soft Glowing Backdrop Circle -->
+              <div class="absolute inset-4 rounded-full bg-white/70 blur-md"></div>
+
+              <!-- Cute 3D Cartoon Bacteriophage SVG -->
+              <svg viewBox="0 0 260 280" class="w-64 h-64 sm:w-72 sm:h-72 animate-float drop-shadow-xl relative z-10">
+                <defs>
+                  <radialGradient id="headGrad" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#C4B5FD"/>
+                    <stop offset="55%" stop-color="#8B5CF6"/>
+                    <stop offset="100%" stop-color="#5B21B6"/>
+                  </radialGradient>
+                  <linearGradient id="sheathGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#6EE7B7"/>
+                    <stop offset="50%" stop-color="#10B981"/>
+                    <stop offset="100%" stop-color="#047857"/>
+                  </linearGradient>
+                  <radialGradient id="dnaGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#FDE047"/>
+                    <stop offset="100%" stop-color="#F59E0B"/>
+                  </radialGradient>
+                </defs>
+                <!-- Tail Fibers (Legs) -->
+                <path d="M105 190 L55 220 L40 260" stroke="#F97316" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <path d="M115 195 L75 235 L68 270" stroke="#FB923C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <path d="M155 190 L205 220 L220 260" stroke="#F97316" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <path d="M145 195 L185 235 L192 270" stroke="#FB923C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+                <!-- Collar & Sheath -->
+                <rect x="112" y="122" width="36" height="12" rx="6" fill="#FBBF24"/>
+                <rect x="116" y="132" width="28" height="58" rx="10" fill="url(#sheathGrad)"/>
+                <!-- Sheath Rings -->
+                <line x1="116" y1="146" x2="144" y2="146" stroke="#A7F3D0" stroke-width="3"/>
+                <line x1="116" y1="160" x2="144" y2="160" stroke="#A7F3D0" stroke-width="3"/>
+                <line x1="116" y1="174" x2="144" y2="174" stroke="#A7F3D0" stroke-width="3"/>
+                <!-- Baseplate -->
+                <rect x="102" y="186" width="56" height="14" rx="7" fill="#F59E0B"/>
+
+                <!-- Icosahedral Capsid Head (Rounded 3D Clay Polygon) -->
+                <polygon points="130,18 192,52 192,108 130,132 68,108 68,52" fill="url(#headGrad)" stroke="#DDD6FE" stroke-width="4" stroke-linejoin="round"/>
+                <!-- Glossy Highlight -->
+                <ellipse cx="105" cy="48" rx="18" ry="9" transform="rotate(-25 105 48)" fill="rgba(255,255,255,0.45)"/>
+                <!-- Cute DNA Coil Inside -->
+                <path d="M112 65 Q130 50 148 65 T112 85 T148 102" stroke="url(#dnaGlow)" stroke-width="6" stroke-linecap="round" fill="none"/>
+                <!-- Cute Friendly Eyes -->
+                <circle cx="112" cy="82" r="8" fill="#1E293B"/>
+                <circle cx="114" cy="79" r="3" fill="#FFFFFF"/>
+                <circle cx="148" cy="82" r="8" fill="#1E293B"/>
+                <circle cx="150" cy="79" r="3" fill="#FFFFFF"/>
+                <!-- Cute Smile -->
+                <path d="M123 94 Q130 102 137 94" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+              </svg>
+
+              <!-- Floating Mini Cute Corona Badge -->
+              <div class="absolute -bottom-2 -right-2 bg-rose-light border-4 border-white rounded-3xl p-3 shadow-lg animate-float-delayed flex items-center gap-2">
+                <span class="text-3xl">🦠</span>
+                <div class="text-xs font-extrabold text-rose-dark">
+                  Ukuran:<br/>20 - 300 nm!
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Cards: Capaian Pembelajaran, Tujuan, & Studi Kasus Pemantik -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Card 1: Capaian Pembelajaran -->
+        <div class="clay-card clay-card-hover bg-sky-light/80 border-4 border-white p-6 space-y-3">
+          <div class="w-14 h-14 rounded-2xl bg-sky text-white flex items-center justify-center text-3xl shadow-sm">
+            🎯
+          </div>
+          <h3 class="font-display text-2xl font-bold text-slate-800">Capaian Pembelajaran</h3>
+          <p class="text-base sm:text-lg text-slate-700 font-semibold leading-relaxed">
+            Memahami keanekaragaman makhluk hidup, <strong>virus dan peranannya</strong>, serta mampu menciptakan solusi atas permasalahan kesehatan di lingkungan sekitar.
+          </p>
+        </div>
+
+        <!-- Card 2: Tujuan Pembelajaran -->
+        <div class="clay-card clay-card-hover bg-mint-light/80 border-4 border-white p-6 space-y-3">
+          <div class="w-14 h-14 rounded-2xl bg-mint text-white flex items-center justify-center text-3xl shadow-sm">
+            🧭
+          </div>
+          <h3 class="font-display text-2xl font-bold text-slate-800">Misi Eksplorasi Kamu</h3>
+          <ul class="text-base sm:text-lg text-slate-700 font-semibold space-y-2">
+            <li class="flex items-start gap-2"><span>✅</span> <span>Mengurai struktur tubuh virus 3D.</span></li>
+            <li class="flex items-start gap-2"><span>✅</span> <span>Membandingkan siklus Litik & Lisogenik.</span></li>
+            <li class="flex items-start gap-2"><span>✅</span> <span>Merancang aksi pencegahan infeksi.</span></li>
+          </ul>
+        </div>
+
+        <!-- Card 3: Studi Kasus Misteri (Apersepsi) -->
+        <div class="clay-card clay-card-hover bg-peach-light/90 border-4 border-white p-6 space-y-3">
+          <div class="w-14 h-14 rounded-2xl bg-peach text-white flex items-center justify-center text-3xl shadow-sm">
+            🤔
+          </div>
+          <h3 class="font-display text-2xl font-bold text-slate-800">Misteri Biologi!</h3>
+          <p class="text-base sm:text-lg text-slate-700 font-semibold leading-relaxed">
+            <em>"Kenapa obat antibiotik yang ampuh membunuh bakteri tidak mempan melawan flu atau COVID-19?"</em> Yuk cari jawabannya di Lab 3D!
+          </p>
+        </div>
+      </div>
+
+      <!-- 4-Step Visual Roadmap Strip -->
+      <div class="clay-card bg-white border-4 border-lavender-light p-6">
+        <h3 class="font-display text-xl sm:text-2xl font-bold text-center text-slate-800 mb-5">
+          🗺️ Peta Petualangan Belajarmu Hari Ini
+        </h3>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <button onclick="switchPhase(2)" class="p-4 rounded-2xl bg-sky-light/60 hover:bg-sky-light border-2 border-sky-200 text-left transition">
+            <span class="text-2xl block mb-1">🔬 Langkah 1</span>
+            <p class="font-display font-bold text-lg text-sky-dark">Lab 3D Virus</p>
+            <p class="text-sm font-semibold text-slate-600">Putar & urai anatomi virus</p>
+          </button>
+          <button onclick="switchPhase(3)" class="p-4 rounded-2xl bg-mint-light/60 hover:bg-mint-light border-2 border-emerald-200 text-left transition">
+            <span class="text-2xl block mb-1">🎬 Langkah 2</span>
+            <p class="font-display font-bold text-lg text-mint-dark">Bioskop Sel</p>
+            <p class="text-sm font-semibold text-slate-600">Simulasi Litik vs Lisogenik</p>
+          </button>
+          <button onclick="switchPhase(4)" class="p-4 rounded-2xl bg-peach-light/60 hover:bg-peach-light border-2 border-orange-200 text-left transition">
+            <span class="text-2xl block mb-1">🏆 Langkah 3</span>
+            <p class="font-display font-bold text-lg text-peach-dark">Kuis & Refleksi</p>
+            <p class="text-sm font-semibold text-slate-600">Uji skor & komitmen aksi</p>
+          </button>
+          <button onclick="switchPhase(5)" class="p-4 rounded-2xl bg-lemon-light/60 hover:bg-lemon-light border-2 border-amber-200 text-left transition">
+            <span class="text-2xl block mb-1">📚 Langkah 4</span>
+            <p class="font-display font-bold text-lg text-lemon-dark">Rangkuman & PDF</p>
+            <p class="text-sm font-semibold text-slate-600">Infografis & glosarium</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PHASE 2: LABORATORIUM 3D MIKROSKOPIS                      -->
+    <!-- ========================================================= -->
+    <section id="phase-2" class="phase-section hidden space-y-6">
+      <!-- Top Header & Specimen Selector -->
+      <div class="clay-card bg-sky-light/70 border-4 border-white p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block bg-white text-sky-dark font-display font-bold text-sm px-3.5 py-1 rounded-full mb-1">
+            🔬 Fase 2 • Eksplorasi Struktur Tubuh
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800">Laboratorium 3D Mikroskopis</h2>
+          <p class="text-base text-slate-700 font-semibold">Pilih jenis virus, putar modelnya, klik tombol <strong>Urai Bagian</strong>, atau tekan <strong>Pin Hotspot</strong>!</p>
+        </div>
+
+        <!-- Virus Specimen Selector Pills -->
+        <div class="flex flex-wrap gap-2">
+          <button onclick="selectVirus('bacteriophage')" id="spec-bacteriophage" class="btn-3d px-4 py-2.5 text-base bg-violet-600 text-white border-b-4 border-violet-800">
+            👾 Bakteriofag T4
+          </button>
+          <button onclick="selectVirus('corona')" id="spec-corona" class="btn-3d px-4 py-2.5 text-base bg-white text-slate-700 border-b-4 border-slate-300 hover:bg-rose-50">
+            🦠 Coronavirus
+          </button>
+          <button onclick="selectVirus('influenza')" id="spec-influenza" class="btn-3d px-4 py-2.5 text-base bg-white text-slate-700 border-b-4 border-slate-300 hover:bg-amber-50">
+            🤧 Influenza
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Lab Grid: Left/Center 3D Canvas + Right Info Panel -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Center 3D Viewer Card (7 cols) -->
+        <div class="lg:col-span-7 clay-card bg-white border-4 border-sky-200 p-4 sm:p-6 flex flex-col justify-between relative">
+          <!-- Top Badge Strip inside Viewer -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span id="virusScaleBadge" class="bg-lavender-light text-lavender-dark font-extrabold text-sm px-3.5 py-1.5 rounded-full">
+              📏 Skala Mikroskopis: ~200 nm (Nanometer)
+            </span>
+            <button onclick="toggleExplodeView()" id="explodeBtn" class="btn-3d px-4 py-2 text-sm sm:text-base bg-amber-400 hover:bg-amber-300 text-slate-900 border-b-4 border-amber-600 flex items-center gap-2">
+              <span>💥</span> <span id="explodeBtnText">Urai Bagian (Explode View)</span>
+            </button>
+          </div>
+
+          <!-- Interactive 3D Canvas + Hotspot Overlay Container -->
+          <div id="labCanvasContainer" class="relative w-full h-80 sm:h-96 rounded-3xl bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-900 overflow-hidden border-4 border-indigo-200 shadow-inner select-none cursor-grab active:cursor-grabbing">
+            <canvas id="virus3DCanvas" class="w-full h-full block"></canvas>
+
+            <!-- Interactive Hotspot Pins Layer -->
+            <div id="hotspotLayer" class="absolute inset-0 pointer-events-none">
+              <!-- Dynamically populated clickable pins -->
+            </div>
+
+            <!-- Helper Hint Pill -->
+            <div class="absolute bottom-3 left-3 bg-white/15 backdrop-blur-md text-white text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full pointer-events-none">
+              👆 Geser layar atau slider untuk memutar 360° • Klik pin berdenyut!
+            </div>
+          </div>
+
+          <!-- Bottom 3D Controls (Rotate & Zoom Sliders) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4 bg-slate-50 p-4 rounded-2xl border-2 border-slate-100">
+            <div>
+              <div class="flex justify-between text-sm font-extrabold text-slate-700 mb-1.5">
+                <span>🔄 Putar Sudut 3D</span>
+                <span id="rotateValueText" class="text-violet-600">0°</span>
+              </div>
+              <input type="range" id="rotateSlider" min="-180" max="180" value="0" oninput="setVirusRotation(this.value)" class="w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between text-sm font-extrabold text-slate-700 mb-1.5">
+                <span>🔍 Perbesar (Zoom)</span>
+                <span id="zoomValueText" class="text-emerald-600">100%</span>
+              </div>
+              <input type="range" id="zoomSlider" min="75" max="140" value="100" oninput="setVirusZoom(this.value)" class="w-full" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Dynamic Info Panel (5 cols) -->
+        <div class="lg:col-span-5 clay-card bg-gradient-to-b from-lavender-light/80 to-white border-4 border-white p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="bg-white text-violet-700 font-display font-bold text-sm px-3.5 py-1 rounded-full shadow-sm">
+                🔍 Kartu Anatomi Bagian
+              </span>
+              <span id="partHostTag" class="bg-emerald-100 text-emerald-800 font-extrabold text-xs px-3 py-1 rounded-full">
+                Inang: Bakteri E. coli
+              </span>
+            </div>
+
+            <!-- Part Selector Quick Buttons -->
+            <div id="partQuickButtons" class="flex flex-wrap gap-2">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Selected Part Detail Card -->
+            <div class="bg-white rounded-3xl p-5 border-2 border-violet-200 shadow-sm space-y-3">
+              <div class="flex items-center gap-3">
+                <div id="partIcon" class="w-14 h-14 rounded-2xl bg-violet-100 flex items-center justify-center text-3xl">
+                  🧬
+                </div>
+                <div>
+                  <p class="text-xs font-extrabold uppercase tracking-wider text-violet-500">Bagian Terpilih</p>
+                  <h3 id="partTitle" class="font-display text-2xl font-bold text-slate-800">Kapsid (Kepala)</h3>
+                </div>
+              </div>
+
+              <p id="partDescription" class="text-base sm:text-lg text-slate-700 font-semibold leading-relaxed">
+                Selubung protein berbentuk polihedral (segi banyak) yang melindungi materi genetik virus dari kerusakan.
+              </p>
+
+              <!-- Analogy Box -->
+              <div class="bg-lemon-light/80 border-2 border-amber-200 rounded-2xl p-3.5">
+                <p class="text-sm font-extrabold text-amber-800 mb-0.5">💡 Ibarat Benda Sehari-hari:</p>
+                <p id="partAnalogy" class="text-base font-bold text-slate-800">
+                  Seperti cangkang helm baja yang melindungi isi kepala di dalamnya!
+                </p>
+              </div>
+            </div>
+
+            <!-- Fun Fact Banner -->
+            <div class="bg-mint-light/80 border-2 border-emerald-200 rounded-2xl p-4 flex items-start gap-3">
+              <span class="text-2xl">🌟</span>
+              <div>
+                <p class="font-display font-bold text-emerald-900 text-base">Tahukah Kamu?</p>
+                <p id="virusFunFact" class="text-sm sm:text-base font-semibold text-emerald-800">
+                  Bakteriofag hanya menyerang bakteri dan sama sekali tidak berbahaya bagi sel manusia!
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Next Phase Button -->
+          <button onclick="switchPhase(3)" class="btn-3d w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white text-lg py-4 border-b-4 border-teal-700 flex items-center justify-center gap-2">
+            <span>🎬</span>
+            <span>Lanjut ke Bioskop Sel</span>
+            <span>➔</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PHASE 3: BIOSKOP SEL (SIMULATOR LITIK & LISOGENIK)        -->
+    <!-- ========================================================= -->
+    <section id="phase-3" class="phase-section hidden space-y-6">
+      <!-- Top Header & Cycle Mode Switch -->
+      <div class="clay-card bg-mint-light/70 border-4 border-white p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block bg-white text-emerald-700 font-display font-bold text-sm px-3.5 py-1 rounded-full mb-1">
+            🎬 Fase 3 • Simulasi Replikasi Virus
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800">Bioskop Sel: Bagaimana Virus Memperbanyak Diri?</h2>
+          <p class="text-base text-slate-700 font-semibold">Bandingkan dua cara virus membajak bakteri <em>Escherichia coli</em>!</p>
+        </div>
+
+        <!-- Big Pastel Toggle Switch: Litik vs Lisogenik -->
+        <div class="bg-white p-2 rounded-full border-2 border-emerald-200 shadow-sm flex items-center gap-2 self-start lg:self-auto">
+          <button onclick="setCycleMode('lytic')" id="mode-lytic" class="btn-3d px-5 py-2.5 text-base bg-rose-500 text-white border-b-4 border-rose-700 flex items-center gap-2">
+            <span>⚡</span> <span>Siklus Litik</span>
+          </button>
+          <button onclick="setCycleMode('lysogenic')" id="mode-lysogenic" class="btn-3d px-5 py-2.5 text-base bg-slate-100 text-slate-700 border-b-4 border-slate-300 hover:bg-violet-50 flex items-center gap-2">
+            <span>🌱</span> <span>Siklus Lisogenik</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 Stage Milestone Bar -->
+      <div class="clay-card bg-white border-4 border-emerald-100 p-4">
+        <div id="stagePillsContainer" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Main Cinema Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Animated Cell Theater Canvas (7 cols) -->
+        <div class="lg:col-span-7 clay-card bg-white border-4 border-emerald-200 p-4 sm:p-6 flex flex-col justify-between space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="cinemaCycleBadge" class="bg-rose-light text-rose-dark font-display font-bold text-sm sm:text-base px-4 py-1.5 rounded-full">
+              ⚡ Mode: Siklus Litik (Cepat & Sel Inang Pecah)
+            </span>
+            <span class="text-xs sm:text-sm font-extrabold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
+              Inang: Bakteri E. coli
+            </span>
+          </div>
+
+          <!-- Cell Theater Canvas -->
+          <div class="relative w-full h-80 sm:h-96 rounded-3xl bg-gradient-to-b from-sky-100 via-emerald-50 to-amber-50 border-4 border-emerald-200 overflow-hidden shadow-inner">
+            <canvas id="cellCinemaCanvas" class="w-full h-full block"></canvas>
+
+            <!-- Interactive Organelle Legend Pill -->
+            <div class="absolute bottom-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 bg-white/90 backdrop-blur-sm px-3.5 py-2 rounded-2xl border border-emerald-200 text-xs sm:text-sm font-bold text-slate-700">
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-violet-500 inline-block"></span> Bakteriofag</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span> DNA Virus</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-sky-500 inline-block"></span> Kromosom Bakteri</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span> Dinding Sel Inang</span>
+            </div>
+          </div>
+
+          <!-- Cinema Playback Controls -->
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+            <button onclick="prevStage()" class="btn-3d px-5 py-3 bg-slate-200 hover:bg-slate-300 text-slate-800 border-b-4 border-slate-400 text-base">
+              ⬅️ Mundur
+            </button>
+            <button onclick="toggleAutoPlay()" id="autoPlayBtn" class="btn-3d px-6 py-3 bg-amber-400 hover:bg-amber-300 text-slate-900 border-b-4 border-amber-600 text-base flex items-center gap-2">
+              <span id="autoPlayIcon">▶️</span> <span id="autoPlayText">Putar Otomatis</span>
+            </button>
+            <button onclick="nextStage()" class="btn-3d px-5 py-3 bg-emerald-500 hover:bg-emerald-400 text-white border-b-4 border-emerald-700 text-base">
+              Tahap Berikutnya ➡️
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Stage Explanation Card (5 cols) -->
+        <div class="lg:col-span-5 clay-card bg-gradient-to-b from-lemon-light/70 to-white border-4 border-white p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span id="stageStepBadge" class="bg-emerald-500 text-white font-display font-bold text-sm px-4 py-1.5 rounded-full">
+                Tahap 1 dari 5
+              </span>
+              <span id="stageStatusMicroBadge" class="bg-white text-rose-600 font-extrabold text-xs sm:text-sm px-3.5 py-1.5 rounded-full border-2 border-rose-200">
+                📌 Penempelan Reseptor
+              </span>
+            </div>
+
+            <div class="bg-white rounded-3xl p-5 border-2 border-amber-200 shadow-sm space-y-3">
+              <div class="flex items-center gap-3">
+                <div id="stageEmojiIcon" class="w-14 h-14 rounded-2xl bg-amber-100 flex items-center justify-center text-3xl">
+                  🧲
+                </div>
+                <h3 id="stageTitle" class="font-display text-2xl font-bold text-slate-800 leading-snug">
+                  1. Adsorpsi (Penempelan)
+                </h3>
+              </div>
+
+              <p id="stageNarration" class="text-base sm:text-lg text-slate-700 font-semibold leading-relaxed">
+                Serabut ekor Bakteriofag mengenali dan menempel erat pada reseptor khusus di permukaan dinding sel bakteri <em>E. coli</em> seperti kunci masuk ke gembok.
+              </p>
+            </div>
+
+            <!-- Key Comparison Callout Box -->
+            <div id="cycleComparisonCard" class="bg-sky-light/80 border-2 border-sky-200 rounded-2xl p-4 space-y-1.5">
+              <p class="font-display font-bold text-sky-dark text-base">🔍 Kunci Perbedaan Siklus:</p>
+              <p id="cycleComparisonText" class="text-sm sm:text-base font-semibold text-slate-700">
+                Pada <strong>Siklus Litik</strong>, virus langsung menghancurkan DNA bakteri dan memaksa sel membuat ratusan virus baru hingga sel pecah (lisis)!
+              </p>
+            </div>
+          </div>
+
+          <!-- Next Phase Button -->
+          <button onclick="switchPhase(4)" class="btn-3d w-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-400 hover:to-amber-400 text-white text-lg py-4 border-b-4 border-orange-700 flex items-center justify-center gap-2">
+            <span>🏆</span>
+            <span>Uji Pemahaman Saya</span>
+            <span>➔</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PHASE 4: KUIS GAMIFIKASI & POJOK REFLEKSI                 -->
+    <!-- ========================================================= -->
+    <section id="phase-4" class="phase-section hidden space-y-6">
+      <!-- Header -->
+      <div class="clay-card bg-peach-light/80 border-4 border-white p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="inline-block bg-white text-peach-dark font-display font-bold text-sm px-3.5 py-1 rounded-full mb-1">
+            🏆 Fase 4 • Asesmen Mandiri & Aksi Diri
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800">Tantangan Virus & Pojok Refleksi</h2>
+        </div>
+
+        <!-- Score Counter Pill -->
+        <div class="bg-white px-5 py-3 rounded-3xl border-4 border-amber-300 shadow-sm flex items-center gap-3">
+          <span class="text-3xl">⭐</span>
+          <div>
+            <p class="text-xs font-extrabold uppercase text-slate-400">Skor Kuis Kamu</p>
+            <p class="font-display text-2xl font-bold text-amber-600"><span id="quizScoreDisplay">0</span> / 100</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Split Screen: Left Quiz + Right Reflection & Action Card -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- LEFT: GAMIFIED QUIZ CARD (7 cols) -->
+        <div class="lg:col-span-7 clay-card bg-white border-4 border-orange-200 p-6 space-y-5">
+          <!-- Progress Bar & Question Number -->
+          <div class="space-y-2">
+            <div class="flex justify-between items-center font-display font-bold text-base text-slate-700">
+              <span id="quizProgressLabel">Soal 1 dari 6</span>
+              <span id="quizAnsweredCount" class="text-emerald-600">0 Terjawab</span>
+            </div>
+            <div class="w-full h-4 bg-slate-100 rounded-full overflow-hidden p-0.5 border border-slate-200">
+              <div id="quizProgressBar" class="h-full bg-gradient-to-r from-orange-400 to-amber-400 rounded-full transition-all duration-300" style="width: 16.6%"></div>
+            </div>
+          </div>
+
+          <!-- Visual Case Badge & Question Text -->
+          <div class="bg-lemon-light/60 border-2 border-amber-200 rounded-3xl p-5 space-y-3">
+            <div class="flex items-center gap-2">
+              <span id="quizVisualEmoji" class="text-3xl bg-white w-12 h-12 rounded-2xl flex items-center justify-center shadow-sm">🧬</span>
+              <span id="quizTopicTag" class="bg-amber-200/80 text-amber-900 font-extrabold text-xs sm:text-sm px-3 py-1 rounded-full">
+                Topik: Struktur Bakteriofag
+              </span>
+            </div>
+            <h3 id="quizQuestionText" class="font-display text-xl sm:text-2xl font-bold text-slate-800 leading-snug">
+              Memuat soal...
+            </h3>
+          </div>
+
+          <!-- Multiple Choice Options -->
+          <div id="quizOptionsContainer" class="space-y-3">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Instant Feedback Box (Hidden until submitted) -->
+          <div id="quizFeedbackBox" class="hidden rounded-2xl p-4 border-2 space-y-1">
+            <p id="quizFeedbackTitle" class="font-display text-lg font-bold"></p>
+            <p id="quizFeedbackExplanation" class="text-base font-semibold"></p>
+          </div>
+
+          <!-- Quiz Navigation Buttons -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button onclick="prevQuizQuestion()" id="quizPrevBtn" class="btn-3d px-5 py-3 bg-slate-200 text-slate-700 border-b-4 border-slate-400 text-base disabled:opacity-40">
+              ⬅️ Sebelumnya
+            </button>
+            <button onclick="submitQuizAnswer()" id="quizSubmitBtn" class="btn-3d px-7 py-3 bg-violet-600 hover:bg-violet-500 text-white border-b-4 border-violet-800 text-base">
+              ✅ Cek Jawaban
+            </button>
+            <button onclick="nextQuizQuestion()" id="quizNextBtn" class="btn-3d px-5 py-3 bg-emerald-500 hover:bg-emerald-400 text-white border-b-4 border-emerald-700 text-base">
+              Soal Berikutnya ➡️
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT: POJOK REFLEKSI & KARTU KOMITMEN AKSI DIRI (5 cols) -->
+        <div class="lg:col-span-5 clay-card bg-gradient-to-b from-mint-light/70 to-white border-4 border-white p-6 space-y-5">
+          <div class="space-y-2">
+            <span class="inline-block bg-white text-emerald-700 font-display font-bold text-sm px-3.5 py-1 rounded-full">
+              💭 Pojok Refleksi & Aksi Nyata
+            </span>
+            <h3 class="font-display text-2xl font-bold text-slate-800">Komitmen Hidup Sehatku</h3>
+            <p class="text-base text-slate-700 font-semibold">
+              Setelah melihat cara virus menular dan bereplikasi, apa langkah konkret yang akan kamu lakukan di sekolah?
+            </p>
+          </div>
+
+          <!-- Reflection Text Input -->
+          <div>
+            <label for="reflectionInput" class="block text-sm font-extrabold text-slate-700 mb-1.5">
+              ✍️ Tuliskan Refleksi Singkatmu:
+            </label>
+            <textarea id="reflectionInput" rows="3" oninput="updateReflectionPreview()"
+              placeholder="Contoh: Saya akan rajin mencuci tangan pakai sabun karena sabun dapat merusak sampul lipid virus..."
+              class="w-full rounded-2xl border-2 border-emerald-200 bg-white p-3.5 text-base font-semibold text-slate-700 focus:outline-none focus:border-emerald-500"></textarea>
+          </div>
+
+          <!-- Selectable Commitment Badges -->
+          <div class="space-y-2">
+            <p class="text-sm font-extrabold text-slate-700">🏅 Pilih Kartu Komitmen Aksi Diri (Bisa lebih dari 1):</p>
+            <div id="commitmentChipsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Live Student Action Card Preview -->
+          <div class="bg-gradient-to-br from-violet-600 to-indigo-700 text-white rounded-3xl p-5 shadow-md border-4 border-violet-300 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase tracking-wider bg-white/20 px-3 py-1 rounded-full">
+                🪪 Kartu Duta Sehat Biologi
+              </span>
+              <span class="text-xl">🛡️</span>
+            </div>
+            <p class="font-display text-xl font-bold" id="cardStudentName">Siswa Peneliti Biologi</p>
+            <p id="cardCommitmentsList" class="text-sm font-semibold text-violet-100">
+              Belum ada komitmen dipilih — klik lencana di atas!
+            </p>
+          </div>
+
+          <!-- Next Phase Button -->
+          <button onclick="switchPhase(5)" class="btn-3d w-full bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-900 text-lg py-4 border-b-4 border-amber-700 flex items-center justify-center gap-2">
+            <span>📚</span>
+            <span>Lihat Rangkuman & Glosarium</span>
+            <span>➔</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PHASE 5: RANGKUMAN VISUAL & GLOSARIUM INTERAKTIF          -->
+    <!-- ========================================================= -->
+    <section id="phase-5" class="phase-section hidden space-y-8">
+      <!-- Header -->
+      <div class="clay-card bg-lemon-light/80 border-4 border-white p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4 no-print">
+        <div>
+          <span class="inline-block bg-white text-amber-700 font-display font-bold text-sm px-3.5 py-1 rounded-full mb-1">
+            📚 Fase 5 • Penguatan & Portofolio Belajar
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-800">Rangkuman Visual & Glosarium Interaktif</h2>
+        </div>
+
+        <button onclick="window.print()" class="btn-3d px-6 py-3.5 bg-violet-600 hover:bg-violet-500 text-white border-b-4 border-violet-800 text-base sm:text-lg flex items-center gap-2">
+          <span>🖨️</span>
+          <span>Cetak / Simpan PDF Lembar Aksi</span>
+        </button>
+      </div>
+
+      <!-- Visual Infographic 1: Benda Mati vs Makhluk Hidup -->
+      <div class="clay-card bg-white border-4 border-sky-200 p-6 sm:p-8 space-y-6">
+        <div class="text-center max-w-2xl mx-auto space-y-1">
+          <span class="bg-sky-light text-sky-dark font-display font-bold text-sm px-4 py-1 rounded-full">Infografis 1</span>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-slate-800">Mengapa Virus Disebut "Meta-Organisme"?</h3>
+          <p class="text-base text-slate-600 font-semibold">Virus berada di perbatasan antara benda mati dan makhluk hidup!</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Abiotic Traits -->
+          <div class="bg-peach-light/70 border-4 border-orange-200 rounded-3xl p-6 space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="text-4xl">💎</span>
+              <h4 class="font-display text-2xl font-bold text-peach-dark">Ciri Benda Mati (Abiotik)</h4>
+            </div>
+            <ul class="space-y-2.5 text-base sm:text-lg font-bold text-slate-700">
+              <li class="flex items-start gap-2.5"><span>🔹</span> <span><strong>Aseluler:</strong> Bukan sel (tidak punya membran plasma, sitoplasma, maupun ribosom).</span></li>
+              <li class="flex items-start gap-2.5"><span>🔹</span> <span><strong>Dapat Dikristalkan:</strong> Di luar sel inang, virus dapat mengkristal seperti mineral tanpa mati.</span></li>
+              <li class="flex items-start gap-2.5"><span>🔹</span> <span><strong>Tidak Bermetabolisme:</strong> Tidak bernapas dan tidak menghasilkan energi sendiri.</span></li>
+            </ul>
+          </div>
+
+          <!-- Biotic Traits -->
+          <div class="bg-mint-light/70 border-4 border-emerald-200 rounded-3xl p-6 space-y-3">
+            <div class="flex items-center gap-3">
+              <span class="text-4xl">🧬</span>
+              <h4 class="font-display text-2xl font-bold text-mint-dark">Ciri Makhluk Hidup (Biotik)</h4>
+            </div>
+            <ul class="space-y-2.5 text-base sm:text-lg font-bold text-slate-700">
+              <li class="flex items-start gap-2.5"><span>🔹</span> <span><strong>Memiliki Materi Genetik:</strong> Mengandung DNA atau RNA (salah satu saja) sebagai pembawa sifat.</span></li>
+              <li class="flex items-start gap-2.5"><span>🔹</span> <span><strong>Mampu Bereproduksi:</strong> Dapat memperbanyak diri (replikasi) jika berada di dalam sel inang hidup.</span></li>
+              <li class="flex items-start gap-2.5"><span>🔹</span> <span><strong>Dapat Bermutasi:</strong> Materi genetiknya dapat berubah menyesuaikan diri dengan lingkungan.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Infographic 2: Perbandingan Siklus Litik vs Lisogenik -->
+      <div class="clay-card bg-white border-4 border-lavender-light p-6 sm:p-8 space-y-5">
+        <div class="text-center">
+          <span class="bg-lavender-light text-lavender-dark font-display font-bold text-sm px-4 py-1 rounded-full">Infografis 2</span>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-slate-800 mt-1">Perbandingan Cepat: Litik vs Lisogenik</h3>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse rounded-2xl overflow-hidden">
+            <thead>
+              <tr class="bg-violet-600 text-white font-display text-lg">
+                <th class="p-4">Aspek Pembeda</th>
+                <th class="p-4 bg-rose-500">⚡ Siklus Litik</th>
+                <th class="p-4 bg-emerald-600">🌱 Siklus Lisogenik</th>
+              </tr>
+            </thead>
+            <tbody class="text-base font-bold text-slate-700 divide-y-2 divide-slate-100">
+              <tr class="bg-slate-50">
+                <td class="p-4 text-slate-900">Nasib Sel Inang</td>
+                <td class="p-4 text-rose-700">Mati / Pecah (<strong>Lisis</strong>) di akhir siklus.</td>
+                <td class="p-4 text-emerald-700">Tetap hidup & terus membelah diri secara normal.</td>
+              </tr>
+              <tr>
+                <td class="p-4 text-slate-900">DNA Virus</td>
+                <td class="p-4">Menghancurkan DNA inang & mengambil alih sel.</td>
+                <td class="p-4">Menyisip ke kromosom inang membentuk <strong>Profag</strong>.</td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-4 text-slate-900">Waktu Replikasi</td>
+                <td class="p-4">Sangat cepat (langsung terbentuk virion baru).</td>
+                <td class="p-4">Relatif lama (mengikuti pembelahan sel inang).</td>
+              </tr>
+              <tr>
+                <td class="p-4 text-slate-900">Sifat Virulensi</td>
+                <td class="p-4">Virulen (ganas, langsung menimbulkan gejala).</td>
+                <td class="p-4">Temperat / Laten (dapat berubah ke litik jika imun turun).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Interactive Searchable Glossary + Student Portfolio Report -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Searchable Glossary (7 cols) -->
+        <div class="lg:col-span-7 clay-card bg-white border-4 border-emerald-200 p-6 space-y-4 no-print">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-display text-2xl font-bold text-slate-800">📖 Glosarium Interaktif Virologi</h3>
+              <p class="text-sm font-semibold text-slate-500">Cari istilah biologi yang belum kamu pahami dengan cepat!</p>
+            </div>
+          </div>
+
+          <!-- Search Input -->
+          <div class="relative">
+            <span class="absolute left-4 top-3.5 text-xl">🔎</span>
+            <input type="text" id="glossarySearchInput" oninput="filterGlossary(this.value)"
+              placeholder="Ketik istilah (misal: Kapsid, Profag, Lisis, Adsorpsi)..."
+              class="w-full pl-12 pr-4 py-3 rounded-2xl bg-emerald-50/70 border-2 border-emerald-200 font-bold text-base text-slate-800 focus:outline-none focus:border-emerald-500" />
+          </div>
+
+          <!-- Glossary Cards List -->
+          <div id="glossaryListContainer" class="space-y-3 max-h-96 overflow-y-auto pr-1">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Printable Student Portfolio & Action Sheet (5 cols) -->
+        <div class="lg:col-span-5 clay-card print-only-area bg-gradient-to-b from-violet-50 to-white border-4 border-violet-300 p-6 space-y-4">
+          <div class="flex items-center justify-between border-b-2 border-violet-200 pb-3">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-violet-600">Portofolio Belajar Biologi</span>
+              <h3 class="font-display text-2xl font-bold text-slate-800">Lembar Hasil & Aksi Siswa</h3>
+            </div>
+            <span class="text-3xl">🎓</span>
+          </div>
+
+          <div class="space-y-3 text-base font-bold text-slate-700">
+            <div class="bg-white p-3.5 rounded-2xl border border-violet-200">
+              <p class="text-xs text-slate-400 uppercase">Nama Peserta Didik</p>
+              <p id="reportStudentName" class="text-lg text-slate-800">Siswa Kelas X Fase E</p>
+            </div>
+
+            <div class="bg-white p-3.5 rounded-2xl border border-violet-200 flex items-center justify-between">
+              <div>
+                <p class="text-xs text-slate-400 uppercase">Skor Tantangan Kuis</p>
+                <p class="text-xl font-display text-amber-600"><span id="reportQuizScore">0</span> / 100 Poin</p>
+              </div>
+              <span id="reportBadgeStar" class="text-3xl">🌟</span>
+            </div>
+
+            <div class="bg-white p-3.5 rounded-2xl border border-violet-200">
+              <p class="text-xs text-slate-400 uppercase mb-1">Catatan Refleksi Diri</p>
+              <p id="reportReflectionText" class="text-sm sm:text-base text-slate-700 italic">
+                "Belum menuliskan catatan refleksi di Fase 4."
+              </p>
+            </div>
+
+            <div class="bg-white p-3.5 rounded-2xl border border-violet-200">
+              <p class="text-xs text-slate-400 uppercase mb-1">Komitmen Pencegahan Virus</p>
+              <p id="reportCommitmentsText" class="text-sm sm:text-base text-emerald-700">
+                Belum memilih kartu komitmen aksi.
+              </p>
+            </div>
+          </div>
+
+          <button onclick="window.print()" class="btn-3d w-full bg-emerald-500 hover:bg-emerald-400 text-white py-3.5 border-b-4 border-emerald-700 text-base no-print flex items-center justify-center gap-2">
+            <span>🖨️</span> <span>Cetak / Unduh sebagai PDF</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white/80 border-t-2 border-lavender-light py-4 px-6 text-center text-sm font-bold text-slate-500 no-print">
+    V-EduTech: Eksplorer Virus Interaktif • Media Pembelajaran Biologi SMA Kelas X (Fase E) Kurikulum Merdeka
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT: INTERACTIVE 3D LAB, CELL CINEMA, QUIZ & DATA  -->
+  <!-- ========================================================= -->
+  <script>
+    // -----------------------------------------------------------
+    // 1. GLOBAL STATE
+    // -----------------------------------------------------------
+    const state = {
+      currentPhase: 1,
+      studentName: '',
+      // Lab 3D state
+      selectedVirus: 'bacteriophage',
+      selectedPartIndex: 0,
+      rotationDeg: 0,
+      zoomPercent: 100,
+      isExploded: false,
+      explodeProgress: 0, // 0 to 1 smooth animation
+      isDragging3D: false,
+      lastDragX: 0,
+      // Cell Cinema state
+      cycleMode: 'lytic', // 'lytic' | 'lysogenic'
+      stageIndex: 0, // 0 to 4
+      isAutoPlaying: false,
+      autoPlayTimer: null,
+      animTick: 0,
+      // Quiz & Reflection state
+      currentQuizIdx: 0,
+      userAnswers: [null, null, null, null, null, null],
+      submittedAnswers: [false, false, false, false, false, false],
+      reflectionText: '',
+      selectedCommitments: []
+    };
+
+    // -----------------------------------------------------------
+    // 2. CURRICULUM DATA (VIRUSES, CYCLES, QUIZ, GLOSSARY)
+    // -----------------------------------------------------------
+    const virusData = {
+      bacteriophage: {
+        name: 'Bakteriofag T4',
+        scale: '📏 Skala Mikroskopis: ~200 nm (Bentuk Kompleks T)',
+        host: 'Inang: Bakteri E. coli',
+        funFact: 'Bakteriofag hanya menyerang bakteri dan sedang dikembangkan ilmuwan sebagai "terapi fag" pengganti antibiotik!',
+        parts: [
+          {
+            name: 'Kapsid (Kepala Polihedral)',
+            icon: '🛡️',
+            desc: 'Selubung protein tersusun atas kapsomer berbentuk segi banyak (ikosahedral) yang membungkus dan melindungi materi genetik virus.',
+            analogy: 'Seperti helm baja super kuat yang melindungi otak di dalamnya!',
+            pinPos: { x: 50, y: 24 }
+          },
+          {
+            name: 'Materi Genetik (DNA)',
+            icon: '🧬',
+            desc: 'Asam nukleat (DNA rantai ganda) yang menyimpan kode instruksi untuk membajak sel bakteri dan mencetak ribuan virus baru.',
+            analogy: 'Seperti flashdisk berisi program virus komputer yang mengambil alih kendali laptop!',
+            pinPos: { x: 50, y: 36 }
+          },
+          {
+            name: 'Leher & Selubung Ekor',
+            icon: '💉',
+            desc: 'Saluran penghubung antara kepala dan ekor yang dapat berkontraksi untuk mendorong DNA masuk menembus dinding sel bakteri.',
+            analogy: 'Seperti tabung jarum suntik yang menekan cairan obat masuk ke dalam tubuh!',
+            pinPos: { x: 50, y: 58 }
+          },
+          {
+            name: 'Serabut Ekor & Lempeng Dasar',
+            icon: '🦾',
+            desc: 'Kaki-kaki protein di bagian bawah yang berfungsi mengenali reseptor spesifik dan menancap erat pada permukaan sel bakteri.',
+            analogy: 'Seperti kaki pendarat pesawat luar angkasa yang mencengkeram permukaan bulan!',
+            pinPos: { x: 33, y: 76 }
+          }
+        ]
+      },
+      corona: {
+        name: 'Coronavirus (SARS-CoV-2)',
+        scale: '📏 Skala Mikroskopis: ~100–120 nm (Bentuk Bulat Bersampul)',
+        host: 'Inang: Sel Saluran Pernapasan Manusia',
+        funFact: 'Mencuci tangan dengan sabun selama 20 detik mampu melarutkan sampul lipid virus corona sehingga virus langsung hancur!',
+        parts: [
+          {
+            name: 'Protein Spike (Glikoprotein S)',
+            icon: '🔑',
+            desc: 'Tonjolan menyerupai mahkota di permukaan virus yang berikatan dengan reseptor ACE2 pada sel paru-paru manusia.',
+            analogy: 'Seperti anak kunci khusus yang membuka pintu masuk ke dalam rumah sel manusia!',
+            pinPos: { x: 68, y: 24 }
+          },
+          {
+            name: 'Sampul Lipid (Envelope)',
+            icon: '🫧',
+            desc: 'Lapisan membran lemak pelindung bagian luar virus yang sensitif terhadap sabun, deterjen, dan alkohol 70%.',
+            analogy: 'Seperti lapisan gelembung minyak pelindung yang langsung pecah jika terkena sabun!',
+            pinPos: { x: 31, y: 42 }
+          },
+          {
+            name: 'Kapsid Heliks',
+            icon: '🧶',
+            desc: 'Lapisan protein internal yang melilit dan menjaga kestabilan rantai RNA di dalam inti virus.',
+            analogy: 'Seperti gulungan pelindung kabel agar tidak kusut atau putus!',
+            pinPos: { x: 50, y: 46 }
+          },
+          {
+            name: 'Materi Genetik (RNA)',
+            icon: '📜',
+            desc: 'Rantai tunggal RNA positif yang langsung dibaca oleh ribosom sel manusia untuk membuat protein virus baru.',
+            analogy: 'Seperti resep masakan instan yang langsung dimasak oleh dapur (ribosom) sel inang!',
+            pinPos: { x: 50, y: 58 }
+          }
+        ]
+      },
+      influenza: {
+        name: 'Virus Influenza',
+        scale: '📏 Skala Mikroskopis: ~80–120 nm (Bentuk Bulat Bersampul)',
+        host: 'Inang: Sel Epitel Saluran Napas',
+        funFact: 'Virus Influenza memiliki 8 segmen RNA yang mudah bermutasi, itulah sebabnya vaksin flu diperbarui setiap tahun!',
+        parts: [
+          {
+            name: 'Hemaglutinin (HA)',
+            icon: '🧲',
+            desc: 'Protein paku permukaan yang membantu virus menempel dan masuk ke dalam sel saluran pernapasan inang.',
+            analogy: 'Seperti perekat velcro yang menempel erat pada permukaan kain!',
+            pinPos: { x: 32, y: 26 }
+          },
+          {
+            name: 'Neuraminidase (NA)',
+            icon: '✂️',
+            desc: 'Enzim paku yang memotong ikatan sel agar virus-virus baru yang sudah matang dapat keluar menyebar ke sel lain.',
+            analogy: 'Seperti gunting yang memotong tali tambatan agar kapal baru bisa berlayar keluar!',
+            pinPos: { x: 69, y: 34 }
+          },
+          {
+            name: 'Sampul Lipid & Matriks',
+            icon: '🛡️',
+            desc: 'Membran ganda fosfolipid pelindung yang menyelubungi inti virus Influenza.',
+            analogy: 'Seperti jaket tahan air yang membungkus bagian dalam tubuh virus!',
+            pinPos: { x: 30, y: 58 }
+          },
+          {
+            name: '8 Segmen RNA',
+            icon: '🧬',
+            desc: 'Materi genetik RNA yang terbagi menjadi 8 potongan segmen gen pengkode protein virus.',
+            analogy: 'Seperti 8 buku panduan terpisah untuk merakit seluruh komponen tubuh virus!',
+            pinPos: { x: 50, y: 52 }
+          }
+        ]
+      }
+    };
+
+    const cycleStagesData = {
+      lytic: [
+        {
+          shortName: '1. Adsorpsi',
+          title: '1. Adsorpsi (Penempelan)',
+          emoji: '🧲',
+          badge: '📌 Penempelan Reseptor',
+          narration: 'Serabut ekor Bakteriofag mengenali dan menempel erat pada reseptor khusus di dinding sel bakteri E. coli seperti kunci cocok dengan gemboknya.',
+          comparison: 'Pada Siklus Litik, proses infeksi berlangsung cepat dan bersifat ganas (virulen) terhadap sel inang.'
+        },
+        {
+          shortName: '2. Penetrasi',
+          title: '2. Penetrasi (Injeksi DNA)',
+          emoji: '💉',
+          badge: '🧬 DNA Disuntikkan',
+          narration: 'Enzim lisozim virus melubangi dinding sel bakteri. Selubung ekor berkontraksi menyuntikkan DNA virus ke dalam sitoplasma, sementara kapsid kosong tertinggal di luar.',
+          comparison: 'Hanya materi genetik (DNA) virus yang masuk ke dalam sel bakteri; selubung proteinnya tetap di luar.'
+        },
+        {
+          shortName: '3. Sintesis',
+          title: '3. Sintesis (Proliferasi)',
+          emoji: '⚙️',
+          badge: '🏭 Pembajakan Pabrik Sel',
+          narration: 'DNA virus menghancurkan kromosom bakteri dan membajak ribosom serta enzim sel inang untuk mencetak ratusan salinan DNA dan protein kapsid virus baru.',
+          comparison: 'Perbedaan utama: Di Siklus Litik, DNA inang dihancurkan total untuk memproduksi komponen virus baru!'
+        },
+        {
+          shortName: '4. Perakitan',
+          title: '4. Perakitan (Pematangan)',
+          emoji: '🧩',
+          badge: '🦠 Virion Utuh Terbentuk',
+          narration: 'Komponen kepala kapsid, DNA virus, leher, dan serabut ekor dirakit menjadi ratusan partikel virus baru yang lengkap (virion) di dalam sel.',
+          comparison: 'Dalam satu kali siklus, ratusan virion baru siap dilepaskan sekaligus.'
+        },
+        {
+          shortName: '5. Lisis',
+          title: '5. Lisis (Sel Inang Pecah)',
+          emoji: '💥',
+          badge: '🚨 Sel Bakteri Pecah!',
+          narration: 'Virus menghasilkan enzim lisozim yang merobek dinding sel bakteri hingga pecah (lisis). Sel bakteri mati dan ratusan virion baru berhamburan keluar mencari inang baru.',
+          comparison: 'Hasil akhir Siklus Litik: Sel inang mati pecah (lisis) dan infeksi menyebar cepat!'
+        }
+      ],
+      lysogenic: [
+        {
+          shortName: '1. Adsorpsi',
+          title: '1. Adsorpsi (Penempelan)',
+          emoji: '🧲',
+          badge: '📌 Penempelan Reseptor',
+          narration: 'Sama seperti siklus litik, serabut ekor Bakteriofag menempel pada reseptor spesifik di dinding sel bakteri E. coli.',
+          comparison: 'Tahap awal Adsorpsi pada Siklus Lisogenik identik dengan Siklus Litik.'
+        },
+        {
+          shortName: '2. Penetrasi',
+          title: '2. Penetrasi (Injeksi DNA)',
+          emoji: '💉',
+          badge: '🧬 DNA Virus Masuk',
+          narration: 'Bakteriofag menyuntikkan DNA-nya menembus dinding sel bakteri ke dalam sitoplasma, meninggalkan kapsid kosong di luar sel.',
+          comparison: 'Tahap Penetrasi juga sama, namun setelah masuk, nasib DNA virus akan berbeda!'
+        },
+        {
+          shortName: '3. Penggabungan',
+          title: '3. Penggabungan (Profag)',
+          emoji: '🔗',
+          badge: '🌱 Terbentuk Profag!',
+          narration: 'DNA virus TIDAK menghancurkan kromosom bakteri, melainkan menyisip dan bergabung menjadi satu bagian dengan DNA bakteri. Gabungan ini disebut PROFAG.',
+          comparison: 'Kunci Lisogenik: Terbentuk PROFAG (DNA virus yang tidur tenang di dalam kromosom bakteri).'
+        },
+        {
+          shortName: '4. Pembelahan',
+          title: '4. Pembelahan Sel Inang',
+          emoji: '👯',
+          badge: '🧫 Pewarisan Profag',
+          narration: 'Bakteri tetap hidup sehat dan membelah diri menjadi 2, 4, 8 sel anakan. Setiap sel bakteri baru otomatis mewarisi salinan profag di dalam kromosomnya.',
+          comparison: 'Sel inang tidak mati! Virus ikut memperbanyak diri secara diam-diam saat bakteri membelah.'
+        },
+        {
+          shortName: '5. Laten / Aktif',
+          title: '5. Fase Laten (Siap Aktif)',
+          emoji: '⚡',
+          badge: '⚠️ Dapat Beralih ke Litik',
+          narration: 'Selama daya tahan inang baik, virus tetap tenang sebagai profag. Namun jika terkena radiasi UV atau zat kimia, profag dapat lepas dan masuk ke Siklus Litik!',
+          comparison: 'Hasil akhir Siklus Lisogenik: Sel inang tetap hidup membawa profag laten yang sewaktu-waktu bisa aktif.'
+        }
+      ]
+    };
+
+    const quizQuestions = [
+      {
+        emoji: '💉',
+        topic: 'Struktur Bakteriofag',
+        question: 'Perhatikan model 3D Bakteriofag di Lab 3D. Bagian manakah yang berfungsi menyuntikkan materi genetik (DNA) ke dalam sel bakteri?',
+        options: [
+          'A. Kapsid polihedral di bagian kepala',
+          'B. Selubung ekor yang berkontraksi',
+          'C. Serabut ekor bagian bawah',
+          'D. Glikoprotein Spike mahkota'
+        ],
+        correct: 1,
+        explanation: 'Tepat sekali! Selubung ekor berkontraksi seperti jarum suntik untuk mendorong DNA masuk menembus dinding sel bakteri, sedangkan serabut ekor berfungsi untuk menempel.'
+      },
+      {
+        emoji: '🧼',
+        topic: 'Aplikasi Sehari-hari (Coronavirus)',
+        question: 'Mengapa mencuci tangan dengan sabun selama 20 detik sangat efektif melumpuhkan Coronavirus (SARS-CoV-2)?',
+        options: [
+          'A. Sabun membekukan rantai DNA di dalam inti virus',
+          'B. Sabun melarutkan sampul lipid (lapisan lemak) pelindung luar virus',
+          'C. Sabun mengubah siklus litik virus menjadi siklus lisogenik',
+          'D. Sabun memutus serabut ekor bakteriofag'
+        ],
+        correct: 1,
+        explanation: 'Benar! Coronavirus memiliki sampul luar berupa lapisan lemak (lipid bilayer). Molekul sabun melarutkan lapisan lemak tersebut sehingga struktur virus hancur.'
+      },
+      {
+        emoji: '🔗',
+        topic: 'Siklus Lisogenik',
+        question: 'Pada Siklus Lisogenik, DNA virus tidak menghancurkan sel bakteri melainkan menyisip ke dalam kromosom sel inang. Gabungan DNA virus dan bakteri ini disebut...',
+        options: [
+          'A. Virion',
+          'B. Kapsomer',
+          'C. Profag (Prophage)',
+          'D. Lisozim'
+        ],
+        correct: 2,
+        explanation: 'Mantap! Profag adalah DNA virus yang menyisip dan bergabung dengan kromosom sel bakteri sehingga ikut terduplikasi saat bakteri membelah.'
+      },
+      {
+        emoji: '💊',
+        topic: 'Studi Kasus Kesehatan',
+        question: 'Rani terkena flu berat akibat infeksi virus Influenza. Dokter tidak memberikan antibiotik karena...',
+        options: [
+          'A. Virus memiliki dinding sel yang terlalu tebal untuk ditembus antibiotik',
+          'B. Antibiotik hanya menargetkan struktur & metabolisme sel bakteri, sedangkan virus bersifat aseluler',
+          'C. Virus dapat memakan obat antibiotik sebagai sumber energi',
+          'D. Ukuran virus jauh lebih besar dibandingkan sel bakteri'
+        ],
+        correct: 1,
+        explanation: 'Cerdas! Virus bersifat aseluler (bukan sel) dan tidak memiliki dinding sel peptidoglikan maupun ribosom sendiri seperti bakteri, sehingga antibiotik tidak mempan.'
+      },
+      {
+        emoji: '💥',
+        topic: 'Tahapan Siklus Litik',
+        question: 'Urutan tahapan Siklus Litik yang benar dari awal hingga akhir adalah...',
+        options: [
+          'A. Adsorpsi → Penetrasi → Sintesis → Perakitan → Lisis',
+          'B. Penetrasi → Adsorpsi → Perakitan → Sintesis → Lisis',
+          'C. Adsorpsi → Penggabungan → Pembelahan → Sintesis → Lisis',
+          'D. Sintesis → Adsorpsi → Penetrasi → Lisis → Perakitan'
+        ],
+        correct: 0,
+        explanation: 'Sempurna! Urutannya adalah Adsorpsi (menempel) → Penetrasi (suntik DNA) → Sintesis (cetak komponen) → Perakitan (susun virion) → Lisis (sel pecah).'
+      },
+      {
+        emoji: '💎',
+        topic: 'Ciri-Ciri Virus',
+        question: 'Virus sering disebut sebagai peralihan antara benda mati dan makhluk hidup. Ciri utama yang menunjukkan virus menyerupai benda mati adalah...',
+        options: [
+          'A. Memiliki asam nukleat berupa DNA atau RNA',
+          'B. Mampu bermutasi membentuk varian baru',
+          'C. Dapat dikristalkan ketika berada di luar sel inang hidup',
+          'D. Dapat memperbanyak diri di dalam sel bakteri'
+        ],
+        correct: 2,
+        explanation: 'Betul! Di luar sel hidup, virus tidak melakukan aktivitas metabolisme apa pun dan dapat dikristalkan layaknya benda mati.'
+      }
+    ];
+
+    const commitmentChipsData = [
+      { id: 'c1', icon: '🧼', label: 'Cuci Tangan Pakai Sabun 20 Detik' },
+      { id: 'c2', icon: '😷', label: 'Pakai Masker & Etika Batuk Saat Flu' },
+      { id: 'c3', icon: '💉', label: 'Lengkapi Vaksinasi & Jaga Imun' },
+      { id: 'c4', icon: '🔍', label: 'Cek Fakta Sebelum Sebar Info Kesehatan' }
+    ];
+
+    const glossaryTerms = [
+      { term: 'Adsorpsi', tag: 'Reproduksi', def: 'Tahap melekatnya serabut ekor atau protein permukaan virus pada reseptor spesifik dinding/membran sel inang.' },
+      { term: 'Aseluler', tag: 'Struktur', def: 'Bukan merupakan sel; tidak memiliki membran plasma, sitoplasma, inti sel sejati, maupun organel sel.' },
+      { term: 'Bakteriofag', tag: 'Klasifikasi', def: 'Jenis virus yang secara khusus menginfeksi dan bereplikasi di dalam sel bakteri (contoh: Fag T4).' },
+      { term: 'Kapsid', tag: 'Struktur', def: 'Selubung protein yang membungkus dan melindungi materi genetik (DNA/RNA) virus, tersusun atas unit kapsomer.' },
+      { term: 'Lisis', tag: 'Siklus Litik', def: 'Peristiwa pecah atau rusaknya dinding/membran sel inang akibat enzim lisozim virus sehingga virion baru keluar.' },
+      { term: 'Lisozim', tag: 'Enzim', def: 'Enzim yang dihasilkan virus untuk melubangi dinding sel bakteri saat penetrasi dan memecahkannya saat lisis.' },
+      { term: 'Profag (Prophage)', tag: 'Siklus Lisogenik', def: 'Materi genetik (DNA) virus yang menyisip dan bergabung ke dalam kromosom bakteri pada siklus lisogenik.' },
+      { term: 'Proliferasi / Sintesis', tag: 'Reproduksi', def: 'Tahap pembajakan mesin metabolisme sel inang oleh asam nukleat virus untuk mencetak komponen virus baru secara massal.' },
+      { term: 'Sampul Lipid (Envelope)', tag: 'Struktur', def: 'Lapisan membran lemak tambahan di bagian luar kapsid pada virus tertentu (seperti Coronavirus dan Influenza).' },
+      { term: 'Virion', tag: 'Struktur', def: 'Satu partikel virus lengkap dan matang yang tersusun atas asam nukleat dan selubung protein, siap menginfeksi sel inang baru.' }
+    ];
+
+    // -----------------------------------------------------------
+    // 3. NAVIGATION & PHASE SWITCHING
+    // -----------------------------------------------------------
+    function switchPhase(phaseNum) {
+      state.currentPhase = phaseNum;
+
+      // Hide all sections & show selected
+      document.querySelectorAll('.phase-section').forEach(sec => sec.classList.add('hidden'));
+      const activeSec = document.getElementById(`phase-${phaseNum}`);
+      if (activeSec) activeSec.classList.remove('hidden');
+
+      // Update top pill active styles
+      const colors = {
+        1: ['bg-violet-600', 'text-white'],
+        2: ['bg-sky-600', 'text-white'],
+        3: ['bg-emerald-600', 'text-white'],
+        4: ['bg-orange-500', 'text-white'],
+        5: ['bg-amber-500', 'text-slate-900']
+      };
+      const defaults = {
+        1: ['bg-lavender-light', 'text-lavender-dark'],
+        2: ['bg-sky-light', 'text-sky-dark'],
+        3: ['bg-mint-light', 'text-mint-dark'],
+        4: ['bg-peach-light', 'text-peach-dark'],
+        5: ['bg-lemon-light', 'text-lemon-dark']
+      };
+
+      for (let i = 1; i <= 5; i++) {
+        const btn = document.getElementById(`nav-btn-${i}`);
+        btn.classList.remove('bg-violet-600', 'bg-sky-600', 'bg-emerald-600', 'bg-orange-500', 'bg-amber-500', 'text-white', 'text-slate-900', 'bg-lavender-light', 'text-lavender-dark', 'bg-sky-light', 'text-sky-dark', 'bg-mint-light', 'text-mint-dark', 'bg-peach-light', 'text-peach-dark', 'bg-lemon-light', 'text-lemon-dark', 'shadow-md', 'scale-105');
+        if (i === phaseNum) {
+          btn.classList.add(...colors[i], 'shadow-md', 'scale-105');
+        } else {
+          btn.classList.add(...defaults[i]);
+        }
+      }
+
+      // Trigger resize & refresh canvases
+      if (phaseNum === 2) {
+        resizeCanvas('virus3DCanvas');
+        renderHotspots();
+      } else if (phaseNum === 3) {
+        resizeCanvas('cellCinemaCanvas');
+      } else if (phaseNum === 5) {
+        updatePortfolioReport();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateStudentName(val) {
+      state.studentName = val.trim();
+      const displayName = state.studentName || 'Siswa Peneliti Biologi';
+      const cardNameEl = document.getElementById('cardStudentName');
+      const reportNameEl = document.getElementById('reportStudentName');
+      if (cardNameEl) cardNameEl.textContent = displayName;
+      if (reportNameEl) reportNameEl.textContent = displayName;
+    }
+
+    // -----------------------------------------------------------
+    // 4. PHASE 2: INTERACTIVE 3D CARTOON VIRUS LAB
+    // -----------------------------------------------------------
+    function selectVirus(virusKey) {
+      state.selectedVirus = virusKey;
+      state.selectedPartIndex = 0;
+
+      // Update specimen button styles
+      ['bacteriophage', 'corona', 'influenza'].forEach(k => {
+        const btn = document.getElementById(`spec-${k}`);
+        if (k === virusKey) {
+          btn.className = 'btn-3d px-4 py-2.5 text-base bg-violet-600 text-white border-b-4 border-violet-800';
+        } else {
+          btn.className = 'btn-3d px-4 py-2.5 text-base bg-white text-slate-700 border-b-4 border-slate-300 hover:bg-slate-50';
+        }
+      });
+
+      const v = virusData[virusKey];
+      document.getElementById('virusScaleBadge').textContent = v.scale;
+      document.getElementById('partHostTag').textContent = v.host;
+      document.getElementById('virusFunFact').textContent = v.funFact;
+
+      renderPartQuickButtons();
+      selectVirusPart(0);
+      renderHotspots();
+    }
+
+    function renderPartQuickButtons() {
+      const container = document.getElementById('partQuickButtons');
+      const parts = virusData[state.selectedVirus].parts;
+      container.innerHTML = parts.map((p, idx) => `
+        <button onclick="selectVirusPart(${idx})"
+          class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-extrabold transition border-2 ${
+            idx === state.selectedPartIndex
+              ? 'bg-violet-600 text-white border-violet-700 shadow-sm'
+              : 'bg-white text-slate-700 border-violet-200 hover:bg-violet-100'
+          }">
+          ${p.icon} ${p.name.split(' ')[0]}
+        </button>
+      `).join('');
+    }
+
+    function selectVirusPart(idx) {
+      state.selectedPartIndex = idx;
+      const part = virusData[state.selectedVirus].parts[idx];
+      document.getElementById('partIcon').textContent = part.icon;
+      document.getElementById('partTitle').textContent = part.name;
+      document.getElementById('partDescription').textContent = part.desc;
+      document.getElementById('partAnalogy').textContent = part.analogy;
+      renderPartQuickButtons();
+      renderHotspots();
+    }
+
+    function renderHotspots() {
+      const layer = document.getElementById('hotspotLayer');
+      const parts = virusData[state.selectedVirus].parts;
+      const rotOffset = Math.sin((state.rotationDeg * Math.PI) / 180) * 10;
+
+      layer.innerHTML = parts.map((p, idx) => {
+        const isSelected = idx === state.selectedPartIndex;
+        const leftPct = Math.min(86, Math.max(14, p.pinPos.x + rotOffset));
+        const topPct = p.pinPos.y;
+        return `
+          <button onclick="selectVirusPart(${idx})"
+            style="left: ${leftPct}%; top: ${topPct}%; transform: translate(-50%, -50%);"
+            class="pointer-events-auto absolute group flex items-center gap-1.5 focus:outline-none">
+            <span class="relative flex h-8 w-8 items-center justify-center">
+              <span class="hotspot-ring absolute inline-flex h-full w-full rounded-full ${isSelected ? 'bg-amber-400' : 'bg-sky-400'}"></span>
+              <span class="relative inline-flex rounded-full h-7 w-7 ${isSelected ? 'bg-amber-400 text-slate-900 scale-110' : 'bg-sky-500 text-white'} border-2 border-white font-display font-bold text-xs items-center justify-center shadow-md">
+                ${idx + 1}
+              </span>
+            </span>
+            <span class="hidden sm:inline-block px-2.5 py-1 rounded-full text-xs font-extrabold shadow-md border ${
+              isSelected ? 'bg-amber-400 text-slate-900 border-white' : 'bg-slate-900/80 text-white border-white/30'
+            }">
+              ${p.name.split('(')[0].trim()}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setVirusRotation(val) {
+      state.rotationDeg = Number(val);
+      document.getElementById('rotateValueText').textContent = `${state.rotationDeg}°`;
+      renderHotspots();
+    }
+
+    function setVirusZoom(val) {
+      state.zoomPercent = Number(val);
+      document.getElementById('zoomValueText').textContent = `${state.zoomPercent}%`;
+    }
+
+    function toggleExplodeView() {
+      state.isExploded = !state.isExploded;
+      const btn = document.getElementById('explodeBtn');
+      const txt = document.getElementById('explodeBtnText');
+      if (state.isExploded) {
+        txt.textContent = 'Satukan Kembali (Normal)';
+        btn.classList.remove('bg-amber-400', 'border-amber-600');
+        btn.classList.add('bg-emerald-400', 'border-emerald-600');
+      } else {
+        txt.textContent = 'Urai Bagian (Explode View)';
+        btn.classList.remove('bg-emerald-400', 'border-emerald-600');
+        btn.classList.add('bg-amber-400', 'border-amber-600');
+      }
+    }
+
+    // Drag to rotate on 3D canvas
+    const labContainer = document.getElementById('labCanvasContainer');
+    labContainer.addEventListener('mousedown', (e) => {
+      state.isDragging3D = true;
+      state.lastDragX = e.clientX;
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!state.isDragging3D) return;
+      const dx = e.clientX - state.lastDragX;
+      state.lastDragX = e.clientX;
+      let nextRot = state.rotationDeg + dx * 0.8;
+      if (nextRot > 180) nextRot -= 360;
+      if (nextRot < -180) nextRot += 360;
+      document.getElementById('rotateSlider').value = Math.round(nextRot);
+      setVirusRotation(Math.round(nextRot));
+    });
+    window.addEventListener('mouseup', () => { state.isDragging3D = false; });
+
+    // Touch drag support
+    labContainer.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) {
+        state.isDragging3D = true;
+        state.lastDragX = e.touches[0].clientX;
+      }
+    }, { passive: true });
+    labContainer.addEventListener('touchmove', (e) => {
+      if (!state.isDragging3D || e.touches.length !== 1) return;
+      const dx = e.touches[0].clientX - state.lastDragX;
+      state.lastDragX = e.touches[0].clientX;
+      let nextRot = state.rotationDeg + dx * 0.8;
+      if (nextRot > 180) nextRot -= 360;
+      if (nextRot < -180) nextRot += 360;
+      document.getElementById('rotateSlider').value = Math.round(nextRot);
+      setVirusRotation(Math.round(nextRot));
+    }, { passive: true });
+    labContainer.addEventListener('touchend', () => { state.isDragging3D = false; });
+
+    // 3D-Cartoon Canvas Renderer
+    function drawVirus3D(ctx, w, h, t) {
+      ctx.clearRect(0, 0, w, h);
+
+      // Smoothly interpolate explode factor
+      const targetExp = state.isExploded ? 1 : 0;
+      state.explodeProgress += (targetExp - state.explodeProgress) * 0.12;
+      const exp = state.explodeProgress;
+
+      // Ambient microscopic bokeh particles
+      for (let i = 0; i < 16; i++) {
+        const px = ((i * 97 + t * 12) % (w + 40)) - 20;
+        const py = ((i * 53 + Math.sin(t + i) * 20) % (h + 40)) - 20;
+        ctx.beginPath();
+        ctx.arc(px, py, (i % 3 + 2) * 2, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(167, 139, 250, 0.16)';
+        ctx.fill();
+      }
+
+      const cx = w / 2;
+      const cy = h / 2 + Math.sin(t * 2) * 5;
+      const scale = (state.zoomPercent / 100) * (Math.min(w, h) / 360);
+      const rad = (state.rotationDeg * Math.PI) / 180;
+      const yawOffset = Math.sin(rad) * 22;
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(scale, scale);
+
+      if (state.selectedVirus === 'bacteriophage') {
+        draw3DBacteriophage(ctx, yawOffset, exp, state.selectedPartIndex, t);
+      } else if (state.selectedVirus === 'corona') {
+        draw3DCorona(ctx, rad, exp, state.selectedPartIndex, t, false);
+      } else {
+        draw3DCorona(ctx, rad, exp, state.selectedPartIndex, t, true);
+      }
+
+      ctx.restore();
+    }
+
+    function draw3DBacteriophage(ctx, yaw, exp, activePart, t) {
+      const headOffsetY = -58 - exp * 34;
+      const dnaOffsetX = exp * 68;
+      const sheathOffsetY = 18 + exp * 12;
+      const legsOffsetY = 58 + exp * 36;
+
+      // 4. Tail Fibers & Baseplate
+      ctx.save();
+      ctx.translate(0, legsOffsetY);
+      const legHighlight = activePart === 3;
+      ctx.strokeStyle = legHighlight ? '#FDE047' : '#FB923C';
+      ctx.lineWidth = legHighlight ? 9 : 7;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      const legCoords = [
+        [-18, 0, -68, 25, -84, 68],
+        [-10, 4, -46, 42, -54, 80],
+        [18, 0, 68, 25, 84, 68],
+        [10, 4, 46, 42, 54, 80]
+      ];
+      legCoords.forEach(([x1, y1, x2, y2, x3, y3], i) => {
+        ctx.beginPath();
+        ctx.moveTo(x1 + yaw * 0.2, y1);
+        ctx.lineTo(x2 + yaw * 0.4, y2 + Math.sin(t * 2 + i) * 3);
+        ctx.lineTo(x3 + yaw * 0.5, y3);
+        ctx.stroke();
+      });
+
+      // Baseplate
+      ctx.fillStyle = '#F59E0B';
+      ctx.beginPath();
+      ctx.roundRect(-30 + yaw * 0.2, -6, 60, 14, 7);
+      ctx.fill();
+      ctx.restore();
+
+      // 3. Collar & Contractile Sheath
+      ctx.save();
+      ctx.translate(yaw * 0.2, sheathOffsetY);
+      const sheathGrad = ctx.createLinearGradient(-16, 0, 16, 0);
+      sheathGrad.addColorStop(0, '#6EE7B7');
+      sheathGrad.addColorStop(0.5, '#10B981');
+      sheathGrad.addColorStop(1, '#047857');
+      ctx.fillStyle = sheathGrad;
+      if (activePart === 2) {
+        ctx.shadowColor = '#34D399';
+        ctx.shadowBlur = 18;
+      }
+      ctx.beginPath();
+      ctx.roundRect(-15, -36, 30, 68, 10);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+
+      // Sheath rings
+      ctx.strokeStyle = '#A7F3D0';
+      ctx.lineWidth = 3;
+      for (let r = -22; r <= 20; r += 14) {
+        ctx.beginPath();
+        ctx.moveTo(-14, r);
+        ctx.lineTo(14, r);
+        ctx.stroke();
+      }
+      // Collar
+      ctx.fillStyle = '#FBBF24';
+      ctx.beginPath();
+      ctx.roundRect(-20, -44, 40, 11, 6);
+      ctx.fill();
+      ctx.restore();
+
+      // 1. Icosahedral Capsid Head
+      ctx.save();
+      ctx.translate(yaw * 0.45, headOffsetY);
+      const headGrad = ctx.createRadialGradient(-18, -24, 8, 0, 0, 72);
+      headGrad.addColorStop(0, '#DDD6FE');
+      headGrad.addColorStop(0.5, '#8B5CF6');
+      headGrad.addColorStop(1, '#4C1D95');
+
+      if (activePart === 0) {
+        ctx.shadowColor = '#C4B5FD';
+        ctx.shadowBlur = 22;
+      }
+      ctx.fillStyle = headGrad;
+      ctx.strokeStyle = activePart === 0 ? '#FDE047' : '#EDE9FE';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(0, -64);
+      ctx.lineTo(56, -32);
+      ctx.lineTo(56, 26);
+      ctx.lineTo(0, 52);
+      ctx.lineTo(-56, 26);
+      ctx.lineTo(-56, -32);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      // 3D Facet lines
+      ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, -64);
+      ctx.lineTo(yaw * 0.4, -4);
+      ctx.lineTo(56, -32);
+      ctx.moveTo(yaw * 0.4, -4);
+      ctx.lineTo(-56, -32);
+      ctx.moveTo(yaw * 0.4, -4);
+      ctx.lineTo(0, 52);
+      ctx.stroke();
+
+      // Glossy highlight
+      ctx.fillStyle = 'rgba(255,255,255,0.4)';
+      ctx.beginPath();
+      ctx.ellipse(-22, -34, 15, 7, -0.4, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 2. Genetic Material (DNA) - slides out on Explode View!
+      ctx.save();
+      ctx.translate(dnaOffsetX, 0);
+      if (activePart === 1) {
+        ctx.shadowColor = '#FBBF24';
+        ctx.shadowBlur = 18;
+      }
+      ctx.strokeStyle = '#FDE047';
+      ctx.lineWidth = 6;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-16, -24);
+      ctx.bezierCurveTo(18, -16, -18, -2, 16, 6);
+      ctx.bezierCurveTo(-18, 14, 18, 26, -12, 32);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.restore();
+    }
+
+    function draw3DCorona(ctx, rad, exp, activePart, t, isFlu) {
+      const spikeCount = isFlu ? 14 : 12;
+      const baseRadius = 74;
+      const spikeExtend = exp * 26;
+
+      // 1. Surface Spikes (Protein Spike / HA & NA)
+      for (let i = 0; i < spikeCount; i++) {
+        const angle = (i / spikeCount) * Math.PI * 2 + rad * 0.6;
+        const sx = Math.cos(angle) * (baseRadius + spikeExtend);
+        const sy = Math.sin(angle) * (baseRadius + spikeExtend);
+        const tx = Math.cos(angle) * (baseRadius + 30 + spikeExtend);
+        const ty = Math.sin(angle) * (baseRadius + 30 + spikeExtend);
+
+        ctx.strokeStyle = isFlu ? (i % 2 === 0 ? '#38BDF8' : '#FB923C') : '#FB7185';
+        ctx.lineWidth = 7;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(angle) * (baseRadius - 6), Math.sin(angle) * (baseRadius - 6));
+        ctx.lineTo(tx, ty);
+        ctx.stroke();
+
+        // Club head of spike
+        ctx.fillStyle = isFlu ? (i % 2 === 0 ? '#7DD3FC' : '#FDBA74') : '#FDA4AF';
+        if (activePart === 0 || (isFlu && activePart === 1)) {
+          ctx.shadowColor = '#FDE047';
+          ctx.shadowBlur = 14;
+        }
+        ctx.beginPath();
+        ctx.arc(tx, ty, isFlu && i % 2 !== 0 ? 11 : 9, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+
+      // 2. Lipid Envelope Sphere
+      const envGrad = ctx.createRadialGradient(-24, -24, 10, 0, 0, baseRadius);
+      if (isFlu) {
+        envGrad.addColorStop(0, '#FEF08A');
+        envGrad.addColorStop(0.55, '#F59E0B');
+        envGrad.addColorStop(1, '#B45309');
+      } else {
+        envGrad.addColorStop(0, '#FECDD3');
+        envGrad.addColorStop(0.55, '#F43F5E');
+        envGrad.addColorStop(1, '#9F1239');
+      }
+
+      ctx.fillStyle = envGrad;
+      ctx.strokeStyle = activePart === 1 || (isFlu && activePart === 2) ? '#FDE047' : 'rgba(255,255,255,0.6)';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(0, 0, baseRadius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Glossy 3D highlight on sphere
+      ctx.fillStyle = 'rgba(255,255,255,0.35)';
+      ctx.beginPath();
+      ctx.ellipse(-28, -32, 22, 11, -0.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 3. Inner Capsid Cutaway Window (opens wider on Explode View!)
+      const innerScale = 0.55 + exp * 0.35;
+      ctx.save();
+      ctx.scale(innerScale, innerScale);
+      ctx.fillStyle = 'rgba(30, 27, 75, 0.85)';
+      ctx.strokeStyle = activePart === 2 ? '#FDE047' : '#A78BFA';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(0, 0, 56, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // 4. Genetic Material (RNA Coils or 8 Segments)
+      ctx.strokeStyle = activePart === 3 ? '#FDE047' : '#34D399';
+      ctx.lineWidth = 5;
+      ctx.lineCap = 'round';
+      if (isFlu) {
+        // 8 RNA segments
+        for (let s = -3; s <= 3; s++) {
+          ctx.beginPath();
+          ctx.moveTo(-22, s * 10);
+          ctx.quadraticCurveTo(0, s * 10 + Math.sin(t * 3 + s) * 4, 22, s * 10);
+          ctx.stroke();
+        }
+      } else {
+        // Helical RNA loop
+        ctx.beginPath();
+        for (let a = 0; a < Math.PI * 4; a += 0.25) {
+          const rx = Math.cos(a + t) * (10 + a * 2.2);
+          const ry = Math.sin(a + t) * (10 + a * 2.2);
+          if (a === 0) ctx.moveTo(rx, ry);
+          else ctx.lineTo(rx, ry);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // -----------------------------------------------------------
+    // 5. PHASE 3: BIOSKOP SEL (ANIMATED CYCLE SIMULATOR)
+    // -----------------------------------------------------------
+    function setCycleMode(mode) {
+      state.cycleMode = mode;
+      state.stageIndex = 0;
+
+      const lyticBtn = document.getElementById('mode-lytic');
+      const lysoBtn = document.getElementById('mode-lysogenic');
+      const badge = document.getElementById('cinemaCycleBadge');
+
+      if (mode === 'lytic') {
+        lyticBtn.className = 'btn-3d px-5 py-2.5 text-base bg-rose-500 text-white border-b-4 border-rose-700 flex items-center gap-2';
+        lysoBtn.className = 'btn-3d px-5 py-2.5 text-base bg-slate-100 text-slate-700 border-b-4 border-slate-300 hover:bg-violet-50 flex items-center gap-2';
+        badge.className = 'bg-rose-light text-rose-dark font-display font-bold text-sm sm:text-base px-4 py-1.5 rounded-full';
+        badge.textContent = '⚡ Mode: Siklus Litik (Cepat & Sel Inang Pecah)';
+      } else {
+        lysoBtn.className = 'btn-3d px-5 py-2.5 text-base bg-violet-600 text-white border-b-4 border-violet-800 flex items-center gap-2';
+        lyticBtn.className = 'btn-3d px-5 py-2.5 text-base bg-slate-100 text-slate-700 border-b-4 border-slate-300 hover:bg-rose-50 flex items-center gap-2';
+        badge.className = 'bg-lavender-light text-lavender-dark font-display font-bold text-sm sm:text-base px-4 py-1.5 rounded-full';
+        badge.textContent = '🌱 Mode: Siklus Lisogenik (Menyisip sebagai Profag)';
+      }
+
+      renderStagePills();
+      updateStageDetails();
+    }
+
+    function renderStagePills() {
+      const container = document.getElementById('stagePillsContainer');
+      const stages = cycleStagesData[state.cycleMode];
+      container.innerHTML = stages.map((st, idx) => {
+        const active = idx === state.stageIndex;
+        const activeBg = state.cycleMode === 'lytic' ? 'bg-rose-500 text-white border-rose-700' : 'bg-violet-600 text-white border-violet-800';
+        return `
+          <button onclick="setStage(${idx})"
+            class="px-3 py-2.5 rounded-2xl font-display font-bold text-sm sm:text-base border-b-4 transition text-center ${
+              active ? activeBg + ' shadow-sm scale-105' : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200'
+            }">
+            ${st.emoji} ${st.shortName}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setStage(idx) {
+      state.stageIndex = idx;
+      renderStagePills();
+      updateStageDetails();
+    }
+
+    function nextStage() {
+      state.stageIndex = (state.stageIndex + 1) % 5;
+      renderStagePills();
+      updateStageDetails();
+    }
+
+    function prevStage() {
+      state.stageIndex = (state.stageIndex + 4) % 5;
+      renderStagePills();
+      updateStageDetails();
+    }
+
+    function toggleAutoPlay() {
+      state.isAutoPlaying = !state.isAutoPlaying;
+      const icon = document.getElementById('autoPlayIcon');
+      const text = document.getElementById('autoPlayText');
+
+      if (state.isAutoPlaying) {
+        icon.textContent = '⏸️';
+        text.textContent = 'Jeda Simulasi';
+        state.autoPlayTimer = setInterval(() => {
+          nextStage();
+        }, 3200);
+      } else {
+        icon.textContent = '▶️';
+        text.textContent = 'Putar Otomatis';
+        clearInterval(state.autoPlayTimer);
+      }
+    }
+
+    function updateStageDetails() {
+      const st = cycleStagesData[state.cycleMode][state.stageIndex];
+      document.getElementById('stageStepBadge').textContent = `Tahap ${state.stageIndex + 1} dari 5`;
+      document.getElementById('stageStatusMicroBadge').textContent = st.badge;
+      document.getElementById('stageEmojiIcon').textContent = st.emoji;
+      document.getElementById('stageTitle').textContent = st.title;
+      document.getElementById('stageNarration').textContent = st.narration;
+      document.getElementById('cycleComparisonText').textContent = st.comparison;
+    }
+
+    // Animated Cell Cinema Canvas Renderer
+    function drawCellCinema(ctx, w, h, t) {
+      ctx.clearRect(0, 0, w, h);
+      const cx = w / 2;
+      const cy = h / 2 + 12;
+      const stage = state.stageIndex;
+      const isLytic = state.cycleMode === 'lytic';
+
+      // Helper to draw cute mini bacteriophage
+      function drawMiniPhage(x, y, rot, hasDNA, scale = 1) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.scale(scale, scale);
+
+        // Tail fibers
+        ctx.strokeStyle = '#F97316';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(-6, 18); ctx.lineTo(-18, 30);
+        ctx.moveTo(6, 18); ctx.lineTo(18, 30);
+        ctx.stroke();
+
+        // Sheath
+        ctx.fillStyle = '#10B981';
+        ctx.fillRect(-4, 2, 8, 16);
+
+        // Head
+        ctx.fillStyle = '#8B5CF6';
+        ctx.beginPath();
+        ctx.moveTo(0, -22); ctx.lineTo(15, -12); ctx.lineTo(15, 2); ctx.lineTo(0, 8); ctx.lineTo(-15, 2); ctx.lineTo(-15, -12);
+        ctx.closePath();
+        ctx.fill();
+
+        if (hasDNA) {
+          ctx.strokeStyle = '#FDE047';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(-5, -12); ctx.lineTo(5, -6); ctx.lineTo(-5, 0);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // STAGE 4 LYSOGENIC: Two dividing daughter cells carrying Prophage!
+      if (!isLytic && stage >= 3) {
+        const splitOffset = stage === 3 ? 68 + Math.sin(t * 2) * 4 : 82;
+        [-splitOffset, splitOffset].forEach((ox, cellIdx) => {
+          ctx.save();
+          ctx.translate(cx + ox, cy);
+          // Bacterial capsule
+          ctx.fillStyle = '#D1FAE5';
+          ctx.strokeStyle = '#10B981';
+          ctx.lineWidth = 6;
+          ctx.beginPath();
+          ctx.roundRect(-62, -45, 124, 90, 45);
+          ctx.fill();
+          ctx.stroke();
+
+          // Bacterial chromosome + Integrated Yellow Prophage!
+          ctx.strokeStyle = '#0284C7';
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.arc(0, 0, 22, 0.4, Math.PI * 1.75);
+          ctx.stroke();
+
+          // Prophage segment
+          ctx.strokeStyle = '#F59E0B';
+          ctx.lineWidth = 6;
+          ctx.beginPath();
+          ctx.arc(0, 0, 22, Math.PI * 1.75, Math.PI * 2.12);
+          ctx.stroke();
+
+          ctx.fillStyle = '#065F46';
+          ctx.font = 'bold 12px Nunito';
+          ctx.textAlign = 'center';
+          ctx.fillText(`Sel Anakan ${cellIdx + 1} + Profag`, 0, 64);
+          ctx.restore();
+        });
+        return;
+      }
+
+      // MAIN HOST BACTERIUM CELL (E. coli)
+      const isLysisBurst = isLytic && stage === 4;
+      ctx.save();
+      ctx.translate(cx, cy);
+
+      if (!isLysisBurst) {
+        // Intact Bacterium Capsule
+        ctx.fillStyle = '#D1FAE5';
+        ctx.strokeStyle = '#10B981';
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.roundRect(-135, -62, 270, 124, 62);
+        ctx.fill();
+        ctx.stroke();
+
+        // Ribosome dots
+        ctx.fillStyle = '#6EE7B7';
+        [[-85, -25], [-70, 28], [75, -26], [88, 22], [20, 34]].forEach(([rx, ry]) => {
+          ctx.beginPath();
+          ctx.arc(rx, ry, 6, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      } else {
+        // Bursting Cell Wall Fragments (Lysis!)
+        const burst = Math.sin(t * 3) * 4;
+        ctx.strokeStyle = '#10B981';
+        ctx.lineWidth = 8;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.arc(-65 - burst, 0, 62, Math.PI * 0.6, Math.PI * 1.4);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(65 + burst, 0, 62, -Math.PI * 0.4, Math.PI * 0.4);
+        ctx.stroke();
+      }
+
+      // BACTERIAL CHROMOSOME & VIRAL DNA INSIDE
+      if (stage === 0) {
+        // Intact circular host DNA
+        ctx.strokeStyle = '#0284C7';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.arc(-25, 4, 26, 0, Math.PI * 2);
+        ctx.stroke();
+      } else if (stage === 1) {
+        // Host DNA + Viral DNA being injected from top
+        ctx.strokeStyle = '#0284C7';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.arc(-32, 8, 25, 0, Math.PI * 2);
+        ctx.stroke();
+
+        const injectY = -48 + ((t * 25) % 35);
+        ctx.strokeStyle = '#F59E0B';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(0, -58);
+        ctx.lineTo(0, injectY);
+        ctx.stroke();
+      } else if (stage === 2) {
+        if (isLytic) {
+          // Host DNA fragmented; multiple viral parts synthesized!
+          ctx.strokeStyle = '#94A3B8';
+          ctx.setLineDash([6, 6]);
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.arc(-55, 8, 20, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Synthesized viral DNA & heads inside cell
+          ctx.strokeStyle = '#F59E0B';
+          ctx.lineWidth = 4;
+          [[-10, -15], [25, 12], [55, -12]].forEach(([vx, vy]) => {
+            ctx.beginPath();
+            ctx.moveTo(vx - 8, vy); ctx.lineTo(vx + 8, vy + 6);
+            ctx.stroke();
+          });
+        } else {
+          // Lysogenic Stage 2 (Stage 3): Prophage integrated into host chromosome!
+          ctx.strokeStyle = '#0284C7';
+          ctx.lineWidth = 6;
+          ctx.beginPath();
+          ctx.arc(0, 4, 28, 0.5, Math.PI * 1.7);
+          ctx.stroke();
+
+          ctx.strokeStyle = '#F59E0B';
+          ctx.lineWidth = 7;
+          ctx.beginPath();
+          ctx.arc(0, 4, 28, Math.PI * 1.7, Math.PI * 2.16);
+          ctx.stroke();
+
+          ctx.fillStyle = '#B45309';
+          ctx.font = 'bold 13px Nunito';
+          ctx.fillText('PROFAG TERBENTUK!', -65, -34);
+        }
+      } else if (isLytic && stage === 3) {
+        // Assembly: 3 complete mini phages inside cell
+        drawMiniPhage(-52, 0, -0.2, true, 0.72);
+        drawMiniPhage(0, 4, 0.1, true, 0.72);
+        drawMiniPhage(52, -2, 0.25, true, 0.72);
+      } else if (isLytic && stage === 4) {
+        // Lysis: Mini phages bursting outward!
+        const fly = (Math.sin(t * 2) + 1) * 8;
+        drawMiniPhage(-75 - fly, -45 - fly, -0.6, true, 0.75);
+        drawMiniPhage(0, -60 - fly, 0, true, 0.75);
+        drawMiniPhage(75 + fly, -40 - fly, 0.6, true, 0.75);
+        drawMiniPhage(-65 - fly, 48 + fly, -2.4, true, 0.75);
+        drawMiniPhage(68 + fly, 45 + fly, 2.4, true, 0.75);
+      }
+
+      // EXTERNAL DOCKING PHAGE ON TOP OF CELL (Stages 0, 1, 2)
+      if (stage <= 2) {
+        const hoverY = stage === 0 ? -92 + Math.sin(t * 3) * 4 : -90;
+        drawMiniPhage(0, hoverY, 0, stage === 0, 1);
+      }
+
+      ctx.restore();
+    }
+
+    // -----------------------------------------------------------
+    // 6. PHASE 4: QUIZ & SELF-REFLECTION
+    // -----------------------------------------------------------
+    function renderQuizQuestion() {
+      const idx = state.currentQuizIdx;
+      const q = quizQuestions[idx];
+      const isSubmitted = state.submittedAnswers[idx];
+      const chosen = state.userAnswers[idx];
+
+      document.getElementById('quizProgressLabel').textContent = `Soal ${idx + 1} dari ${quizQuestions.length}`;
+      const answeredTotal = state.submittedAnswers.filter(Boolean).length;
+      document.getElementById('quizAnsweredCount').textContent = `${answeredTotal} Terjawab`;
+      document.getElementById('quizProgressBar').style.width = `${((idx + 1) / quizQuestions.length) * 100}%`;
+
+      document.getElementById('quizVisualEmoji').textContent = q.emoji;
+      document.getElementById('quizTopicTag').textContent = `Topik: ${q.topic}`;
+      document.getElementById('quizQuestionText').textContent = q.question;
+
+      const optContainer = document.getElementById('quizOptionsContainer');
+      optContainer.innerHTML = q.options.map((optText, optIdx) => {
+        let styleClass = 'bg-slate-50 border-slate-200 text-slate-800 hover:bg-violet-50 hover:border-violet-300';
+        let badgeIcon = '';
+
+        if (!isSubmitted && chosen === optIdx) {
+          styleClass = 'bg-violet-100 border-violet-500 text-violet-900 shadow-sm';
+        } else if (isSubmitted) {
+          if (optIdx === q.correct) {
+            styleClass = 'bg-emerald-100 border-emerald-500 text-emerald-900';
+            badgeIcon = '✅';
+          } else if (chosen === optIdx && optIdx !== q.correct) {
+            styleClass = 'bg-rose-100 border-rose-500 text-rose-900';
+            badgeIcon = '❌';
+          } else {
+            styleClass = 'bg-slate-50 border-slate-200 text-slate-400';
+          }
+        }
+
+        return `
+          <button onclick="selectQuizOption(${optIdx})" ${isSubmitted ? 'disabled' : ''}
+            class="w-full text-left p-4 rounded-2xl border-2 font-bold text-base sm:text-lg transition flex items-center justify-between gap-3 ${styleClass}">
+            <span>${optText}</span>
+            <span class="text-xl">${badgeIcon}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Feedback box
+      const fbBox = document.getElementById('quizFeedbackBox');
+      if (isSubmitted) {
+        const isCorrect = chosen === q.correct;
+        fbBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-900', 'bg-rose-50', 'border-rose-300', 'text-rose-900');
+        if (isCorrect) {
+          fbBox.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-900');
+          document.getElementById('quizFeedbackTitle').textContent = '🎉 Jawaban Kamu Benar!';
+        } else {
+          fbBox.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-900');
+          document.getElementById('quizFeedbackTitle').textContent = '💡 Kurang Tepat, Yuk Simak Pembahasannya!';
+        }
+        document.getElementById('quizFeedbackExplanation').textContent = q.explanation;
+      } else {
+        fbBox.classList.add('hidden');
+      }
+
+      document.getElementById('quizPrevBtn').disabled = idx === 0;
+      document.getElementById('quizSubmitBtn').disabled = isSubmitted || chosen === null;
+      document.getElementById('quizSubmitBtn').classList.toggle('opacity-50', isSubmitted || chosen === null);
+    }
+
+    function selectQuizOption(optIdx) {
+      if (state.submittedAnswers[state.currentQuizIdx]) return;
+      state.userAnswers[state.currentQuizIdx] = optIdx;
+      renderQuizQuestion();
+    }
+
+    function submitQuizAnswer() {
+      const idx = state.currentQuizIdx;
+      if (state.userAnswers[idx] === null) return;
+      state.submittedAnswers[idx] = true;
+
+      // Calculate score (0 - 100)
+      let correctCount = 0;
+      quizQuestions.forEach((q, i) => {
+        if (state.submittedAnswers[i] && state.userAnswers[i] === q.correct) {
+          correctCount++;
+        }
+      });
+      const score = Math.round((correctCount / quizQuestions.length) * 100);
+      document.getElementById('quizScoreDisplay').textContent = score;
+      document.getElementById('reportQuizScore').textContent = score;
+
+      renderQuizQuestion();
+    }
+
+    function nextQuizQuestion() {
+      if (state.currentQuizIdx < quizQuestions.length - 1) {
+        state.currentQuizIdx++;
+        renderQuizQuestion();
+      } else {
+        switchPhase(5);
+      }
+    }
+
+    function prevQuizQuestion() {
+      if (state.currentQuizIdx > 0) {
+        state.currentQuizIdx--;
+        renderQuizQuestion();
+      }
+    }
+
+    function renderCommitmentChips() {
+      const container = document.getElementById('commitmentChipsContainer');
+      container.innerHTML = commitmentChipsData.map(chip => {
+        const active = state.selectedCommitments.includes(chip.label);
+        return `
+          <button onclick="toggleCommitment('${chip.label}')"
+            class="p-3 rounded-2xl border-2 text-left text-sm font-extrabold transition flex items-center gap-2 ${
+              active
+                ? 'bg-emerald-500 text-white border-emerald-700 shadow-sm'
+                : 'bg-white text-slate-700 border-emerald-200 hover:bg-emerald-50'
+            }">
+            <span class="text-xl">${chip.icon}</span>
+            <span>${chip.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleCommitment(label) {
+      if (state.selectedCommitments.includes(label)) {
+        state.selectedCommitments = state.selectedCommitments.filter(item => item !== label);
+      } else {
+        state.selectedCommitments.push(label);
+      }
+      renderCommitmentChips();
+      updateReflectionPreview();
+    }
+
+    function updateReflectionPreview() {
+      state.reflectionText = document.getElementById('reflectionInput').value.trim();
+      const cardList = document.getElementById('cardCommitmentsList');
+      if (state.selectedCommitments.length > 0) {
+        cardList.innerHTML = state.selectedCommitments.map(c => `✅ ${c}`).join('<br/>');
+      } else {
+        cardList.textContent = 'Belum ada komitmen dipilih — klik lencana di atas!';
+      }
+      updatePortfolioReport();
+    }
+
+    function updatePortfolioReport() {
+      document.getElementById('reportStudentName').textContent = state.studentName || 'Siswa Kelas X Fase E';
+      document.getElementById('reportReflectionText').textContent = state.reflectionText
+        ? `"${state.reflectionText}"`
+        : '"Belum menuliskan catatan refleksi di Fase 4."';
+      document.getElementById('reportCommitmentsText').textContent = state.selectedCommitments.length > 0
+        ? state.selectedCommitments.join(' • ')
+        : 'Belum memilih kartu komitmen aksi.';
+    }
+
+    // -----------------------------------------------------------
+    // 7. PHASE 5: SEARCHABLE GLOSSARY
+    // -----------------------------------------------------------
+    function filterGlossary(query = '') {
+      const q = query.toLowerCase().trim();
+      const filtered = glossaryTerms.filter(item =>
+        item.term.toLowerCase().includes(q) ||
+        item.def.toLowerCase().includes(q) ||
+        item.tag.toLowerCase().includes(q)
+      );
+
+      const container = document.getElementById('glossaryListContainer');
+      if (filtered.length === 0) {
+        container.innerHTML = `<p class="text-center py-6 text-slate-500 font-bold">Istilah "${query}" tidak ditemukan. Coba kata kunci lain!</p>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => `
+        <div class="p-4 rounded-2xl bg-slate-50 border-2 border-emerald-100 hover:border-emerald-300 transition">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <h4 class="font-display text-lg font-bold text-emerald-800">${item.term}</h4>
+            <span class="bg-emerald-100 text-emerald-700 text-xs font-extrabold px-2.5 py-0.5 rounded-full">${item.tag}</span>
+          </div>
+          <p class="text-sm sm:text-base font-semibold text-slate-700 leading-snug">${item.def}</p>
+        </div>
+      `).join('');
+    }
+
+    // -----------------------------------------------------------
+    // 8. RESPONSIVE CANVAS & MAIN ANIMATION LOOP
+    // -----------------------------------------------------------
+    function resizeCanvas(canvasId) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas || !canvas.parentElement) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+    }
+
+    function mainAnimationLoop(timestamp) {
+      const t = timestamp / 1000;
+
+      if (state.currentPhase === 2) {
+        const c3d = document.getElementById('virus3DCanvas');
+        if (c3d && c3d.parentElement) {
+          const rect = c3d.parentElement.getBoundingClientRect();
+          drawVirus3D(c3d.getContext('2d'), rect.width, rect.height, t);
+        }
+      } else if (state.currentPhase === 3) {
+        const cCell = document.getElementById('cellCinemaCanvas');
+        if (cCell && cCell.parentElement) {
+          const rect = cCell.parentElement.getBoundingClientRect();
+          drawCellCinema(cCell.getContext('2d'), rect.width, rect.height, t);
+        }
+      }
+
+      requestAnimationFrame(mainAnimationLoop);
+    }
+
+    window.addEventListener('resize', () => {
+      resizeCanvas('virus3DCanvas');
+      resizeCanvas('cellCinemaCanvas');
+    });
+
+    window.onload = function () {
+      // Initialize all interactive views
+      selectVirus('bacteriophage');
+      setCycleMode('lytic');
+      renderQuizQuestion();
+      renderCommitmentChips();
+      filterGlossary('');
+      switchPhase(1);
+      requestAnimationFrame(mainAnimationLoop);
+    };
+  </script>
+</body>
+</html>
